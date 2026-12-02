@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TYE — Test Your English | IELTS-style Practice Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#ffffff; --surface2:#eceae2; --ink:#14213a; --ink2:#46536b; --line:#d8d4c8;
+  --red:#d9232e; --red-dark:#b3151f; --navy:#14213a; --teal:#0e7a5f; --amber:#b97a0c; --amber-bg:#fdf3dd;
+  --good:#0e7a5f; --bad:#c22730; --danger-text:#c22730; --chip:#eceae2;
+  --shadow:0 1px 2px rgba(20,33,58,.06),0 8px 24px rgba(20,33,58,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#10141d; --surface:#1a2030; --surface2:#232b40; --ink:#eef1f7; --ink2:#a9b3c7; --line:#333d57;
+  --chip:#232b40; --amber-bg:#3a2f14; --danger-text:#ff8489; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.disp{font-family:"Archivo",sans-serif;letter-spacing:-.01em}
+button,[role="button"],select,summary,input:not([type=checkbox],[type=radio]),textarea{min-height:2.5rem}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:3px solid var(--red);box-shadow:var(--shadow)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand .mark{background:var(--red);color:#fff;font-family:"Archivo";font-weight:900;font-size:20px;padding:6px 12px;border-radius:6px;letter-spacing:.04em}
+.brand .bt{line-height:1.15}
+.brand .bt b{font-family:"Archivo";font-size:16px;display:block}
+.brand .bt span{font-size:12px;color:var(--ink2)}
+nav.main{display:flex;gap:6px;flex-wrap:wrap}
+nav.main button{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+nav.main button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ nav.main button.on{background:var(--red);border-color:var(--red)} }
+/* hero */
+.hero{padding:38px 0 8px}
+.hero .kick{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.hero h1{font-size:clamp(32px,5.4vw,54px);font-weight:900;line-height:1.04;margin:10px 0 12px;max-width:16ch}
+.hero p.lede{font-size:18px;color:var(--ink2);max-width:62ch;margin:0 0 20px}
+.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px;box-shadow:var(--shadow)}
+.stat b{font-family:"Archivo";font-size:26px;display:block;line-height:1}
+.stat span{font-size:12.5px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1.5px solid transparent;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm{padding:8px 14px;font-size:14px;min-height:2.5rem}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:19px}
+.card p{margin:0;color:var(--ink2);font-size:14.5px;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.chip.red{background:var(--red);color:#fff}
+.full-banner{margin-top:26px;background:var(--navy);color:#fff;border-radius:16px;padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+@media (prefers-color-scheme: dark){ .full-banner{background:#1d2947;border:1px solid var(--line)} }
+.full-banner h2{margin:0 0 6px;font-size:24px}
+.full-banner p{margin:0;color:#c6cede;max-width:56ch}
+.full-banner .btn{margin-left:auto}
+.note{font-size:13.5px;color:var(--ink2)}
+section.block{margin-top:38px}
+section.block>h2{font-size:24px;margin:0 0 6px}
+section.block>p.sub{color:var(--ink2);margin:0 0 8px;max-width:68ch}
+/* test view */
+.testbar{position:sticky;top:64px;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);margin-top:18px}
+.timer{font-family:"Archivo";font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.tprog{flex:1;min-width:140px;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.tprog i{display:block;height:100%;background:var(--red);transition:width .5s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.qcard h3{margin:0 0 4px;font-size:18px}
+.qcard .ctx{color:var(--ink2);font-size:14.5px}
+.passage{font-family:"Newsreader",Georgia,serif;font-size:18.5px;line-height:1.65}
+.passage p{margin:0 0 14px}
+.passage .pl{font-family:"Archivo";font-weight:800;color:var(--red);margin-right:8px}
+.q{border-top:1px solid var(--line);padding:16px 0 4px}
+.q:first-of-type{border-top:none}
+.q .qn{font-family:"Archivo";font-weight:800;color:var(--red);margin-right:8px}
+.q .qp{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0 8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1.5px solid transparent;border-radius:10px;padding:11px 14px;cursor:pointer;font-size:15px;min-height:2.75rem}
+.opts label:has(input:checked){border-color:var(--red);background:var(--surface)}
+.opts input{margin-top:3px;width:18px;height:18px;accent-color:var(--red);flex:none}
+.q input[type=text],.q select{width:100%;max-width:520px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;font-family:inherit;margin:8px 0}
+textarea.essay{width:100%;min-height:220px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.6;resize:vertical}
+.wc{font-size:13.5px;font-weight:700}
+.wc.ok{color:var(--good)} .wc.under{color:var(--amber)}
+.audio-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--amber-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.audio-box p{margin:0;font-size:14px;flex:1;min-width:200px}
+table.data{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+table.data th{background:var(--surface2);font-family:"Archivo"}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.review .st{font-weight:800;font-size:13px;letter-spacing:.05em}
+.st.ok{color:var(--good)} .st.no{color:var(--bad)}
+.review .ans{color:var(--ink2);font-size:14.5px}
+.transcript{background:var(--surface2);border-radius:12px;padding:16px 18px;font-size:15px;white-space:pre-line;margin-top:10px}
+/* rubric sliders */
+.rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}
+.rub{background:var(--surface2);border-radius:12px;padding:14px}
+.rub label{font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.rub input[type=range]{width:100%;accent-color:var(--red);min-height:2rem}
+.rub p{margin:4px 0 0;font-size:12.5px;color:var(--ink2)}
+/* results */
+.band-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);margin-top:20px}
+.band-circle{width:132px;height:132px;border-radius:50%;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.band-circle b{font-family:"Archivo";font-size:46px;line-height:1}
+.band-circle span{font-size:11px;font-weight:700;letter-spacing:.1em}
+.band-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.band-cell{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.band-cell b{font-family:"Archivo";font-size:32px;display:block}
+.band-cell span{font-size:13px;color:var(--ink2);font-weight:600}
+.hidden{display:none!important}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+.cuecard{background:var(--amber-bg);border:1.5px dashed var(--amber);border-radius:12px;padding:18px;margin-top:12px}
+.cuecard ul{margin:8px 0 0;padding-left:20px}
+.hist-item{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.hist-item .ob{font-family:"Archivo";font-weight:900;font-size:26px;color:var(--red)}
+/* validation: unanswered questions */
+.q.missing{background:#fdf0f0;border:1.5px solid var(--bad);border-radius:10px;padding-left:12px;padding-right:12px}
+@media (prefers-color-scheme: dark){ .q.missing{background:#3a1d22} }
+.q.missing .qp::after{content:" — belum dijawab";color:var(--bad);font-weight:800;font-size:13px}
+textarea.missing,select.missing{border-color:var(--bad)!important;background:#fdf0f0}
+.rub.untouched{outline:2px dashed var(--amber);outline-offset:-2px}
+.rub .rub-state{font-size:12px;font-weight:700;color:var(--amber)}
+.rub .rub-state.done{color:var(--good)}
+.missing-banner{background:#fdf0f0;border:1.5px solid var(--bad);border-radius:12px;padding:14px 18px;margin-top:18px;font-size:15px}
+@media (prefers-color-scheme: dark){ .missing-banner{background:#3a1d22} }
+.missing-banner b{color:var(--bad)}
+/* education / review */
+.edu{background:var(--surface2);border-radius:10px;padding:12px 14px;margin-top:8px;font-size:14.5px}
+.edu .edu-t{font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:4px}
+.edu .edu-t.bad{color:var(--danger-text)}
+.st.no{color:var(--danger-text)}
+.ans .u-ok{color:var(--good);font-weight:700}
+.ans .u-bad{color:var(--danger-text);font-weight:700}
+.opts label.picked-ok{border-color:var(--good)}
+.opts label.picked-bad{border-color:var(--danger-text);background:#fdf0f0}
+@media (prefers-color-scheme: dark){ .opts label.picked-bad{background:#3a1d22} }
+.edu .ev{display:block;margin-top:8px;background:var(--surface);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--ink2)}
+.edu .ev b{color:var(--ink)}
+.rev-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.rev-tools button{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.rev-tools button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ .rev-tools button.on{background:var(--red);border-color:var(--red)} }
+.rev-q{font-weight:600;margin-top:2px}
+.part-done{margin-top:14px}
+.part-done.done{background:var(--teal)!important;border-color:var(--teal)!important;color:#fff!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="mark">TYE</div>
+      <div class="bt"><b>Test Your English</b><span>Latihan standar IELTS · Listening · Reading · Writing · Speaking</span></div>
+    </div>
+    <nav class="main" id="mainNav">
+      <button data-nav="home" class="on">Home</button>
+      <button data-nav="history">My Results</button>
+      <button data-nav="guide">Band Guide</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <div id="view-home">
+    <div class="hero">
+      <div class="kick">TYE · Test Your English — format &amp; timing standar IELTS</div>
+      <h1>Test Your English — to the real IELTS standard.</h1>
+      <p class="lede">Welcome to <b>TYE (Test Your English)</b> — a complete Academic practice test built to the official IELTS structure: Listening (40 questions, 30 minutes), Reading (40 questions, 60 minutes), Writing (2 tasks, 60 minutes) and a 3-part Speaking simulation — scored on the official 0–9 band scale. Every question must be answered before you can submit, and after scoring you get a guided review explaining each mistake.</p>
+      <div class="stat-row" id="homeStats"></div>
+    </div>
+
+    <div class="full-banner">
+      <div>
+        <h2>Full Test — exam conditions</h2>
+        <p>All four sections back to back in the real order: Listening → Reading → Writing → Speaking. Timers lock your answers when time runs out, listening audio plays once only, and you receive one Overall Band at the end.</p>
+      </div>
+      <button class="btn btn-red" id="startFull">Start Full Test →</button>
+    </div>
+
+    <div class="full-banner" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--amber)">
+      <div>
+        <h2>Simple Test — quick check · ±15 minutes</h2>
+        <p style="color:var(--ink2)">Short on time? Answer 20 quick questions: a mini Listening (5), a mini Reading (5) and Grammar &amp; Vocabulary (10), plus an optional Speaking warm-up that is not scored. You get instant scores per part and a rough overall band estimate — a guide only, not an official IELTS score.</p>
+      </div>
+      <button class="btn btn-red" id="startSimple">Start Simple Test →</button>
+    </div>
+
+    <section class="block">
+      <h2>Practice by section</h2>
+      <p class="sub">Train one skill at a time. Each section follows the official IELTS Academic format, question types and time limit.</p>
+      <div class="grid" id="sectionCards"></div>
+    </section>
+
+    <section class="block">
+      <h2>Extra practice — not part of IELTS</h2>
+      <p class="sub">Grammar &amp; Vocabulary drills support your preparation, but they are <b>not</b> an official IELTS section and do not affect your band score.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Grammar &amp; Vocabulary</h3>
+          <p>20 questions picked at random each time from a bank of 32 on academic vocabulary, collocations, conditionals, articles and sentence structure — with instant explanations.</p>
+          <div class="meta"><span class="chip">20 questions</span><span class="chip">Untimed</span><span class="chip">Extra practice</span></div>
+          <button class="btn btn-navy" id="startGv">Start drill</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="note"><b>About TYE (Test Your English):</b> All questions are original practice material written to IELTS Academic level and format — they are not official Cambridge IELTS questions, which are copyrighted. Listening &amp; Reading bands use the standard published IELTS raw-score conversion tables; Writing &amp; Speaking bands are <b>estimates</b> from the official public band descriptors and self-assessment, because in the real exam those sections are marked by certified human examiners. Your result history is stored only in this browser (localStorage) on this device.</p>
+    </footer>
+  </div>
+
+  <!-- ============ TEST ============ -->
+  <div id="view-test" class="hidden">
+    <div class="testbar">
+      <div>
+        <div style="font-family:Archivo;font-weight:800;font-size:17px" id="testTitle">Section</div>
+        <div class="note" id="testSub"></div>
+      </div>
+      <div class="tprog"><i id="tprogFill" style="width:100%"></i></div>
+      <div class="timer" id="timerEl">00:00</div>
+      <button class="btn btn-ghost btn-sm" id="quitTest">Exit</button>
+    </div>
+    <div id="testBody"></div>
+    <div id="missingBanner" class="missing-banner hidden" role="alert"></div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-red" id="submitSection">Submit section</button>
+      <span class="note" id="submitHint" style="align-self:center"></span>
+      <span class="note" id="progressNote" style="align-self:center;font-weight:700"></span>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <div id="view-results" class="hidden"></div>
+
+  <!-- ============ HISTORY ============ -->
+  <div id="view-history" class="hidden">
+    <section class="block">
+      <h2>My results &amp; band trend</h2>
+      <p class="sub">Saved in this browser only (localStorage) — clearing browser data or switching device/browser will not carry this history over.</p>
+      <div id="trendBox"></div>
+      <div id="histList"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" id="clearHist">Clear history</button>
+        <button class="btn btn-navy btn-sm" id="dlHist">Download history (JSON)</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ GUIDE ============ -->
+  <div id="view-guide" class="hidden">
+    <section class="block">
+      <h2>Band scores &amp; conversion tables</h2>
+      <p class="sub">IELTS is scored on a 9-band scale. Listening and Reading raw scores (out of 40) convert to bands using the standard tables below (Academic Reading). Your Overall Band is the average of the four section bands, rounded to the nearest half band — an average ending in .25 rounds up to the next half band, and .75 rounds up to the next whole band, per IELTS rules.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <div class="card"><h3>Listening — raw → band</h3><div id="tblL"></div></div>
+        <div class="card"><h3>Reading (Academic) — raw → band</h3><div id="tblR"></div></div>
+        <div class="card"><h3>Band descriptors</h3><div id="tblD"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Official format used in this test</h3>
+        <p style="flex:none">Listening: 4 parts, 40 questions, ~30 minutes, each recording heard <b>once</b>. Reading: 3 passages, 40 questions, 60 minutes, no extra transfer time. Writing: Task 1 (describe a chart/table, at least 150 words) + Task 2 (essay, at least 250 words), 60 minutes total; Task 2 carries more weight. Speaking: Part 1 interview (4–5 min), Part 2 cue-card talk (1 min preparation, 1–2 min talk), Part 3 discussion (4–5 min). Writing is assessed on Task Achievement/Response, Coherence &amp; Cohesion, Lexical Resource and Grammatical Range &amp; Accuracy; Speaking on Fluency &amp; Coherence, Lexical Resource, Grammatical Range &amp; Accuracy and Pronunciation.</p>
+      </div>
+    </section>
+  </div>
+
+</div>
+<script>
+/* ================= DATA: LISTENING ================= */
+const LISTENING_A = [
+{ title:"Part 1 — Hotel Booking Enquiry", ctx:"A conversation between a hotel receptionist and a guest booking a room. Questions 1–10.",
+  transcript:"Receptionist: Good morning, Harbour View Hotel, how can I help you?\nGuest: Hello, I'd like to book a room for next month, please.\nReceptionist: Of course. May I take your surname?\nGuest: It's Pemberton — P-E-M-B-E-R-T-O-N.\nReceptionist: Thank you, Mrs Pemberton. When would you like to arrive?\nGuest: On the 14th of August, and we'll stay for three nights, leaving on the 17th.\nReceptionist: Three nights. And what type of room would you prefer?\nGuest: A double room, please — and if possible, one with a sea view. My husband loves watching the boats.\nReceptionist: We do have a double with a sea view available. That's ninety pounds per night, so three hundred... no wait, two hundred and seventy pounds in total, and that price includes breakfast.\nGuest: That sounds fine. How do I pay?\nReceptionist: You can pay by card now, or in cash when you arrive — most guests use a card.\nGuest: I'll pay by card, then. One more thing — could we have a quiet room, away from the lift? I am a very light sleeper.\nReceptionist: Certainly, I've noted a quiet room on the top floor. Check-in is from two o'clock in the afternoon.\nGuest: Perfect. Thank you very much.",
+  questions:[
+   {t:"text",q:"Guest's surname:",a:["pemberton"]},
+   {t:"mcq",q:"How many nights will the guest stay?",o:["Two","Three","Four","Seventeen"],a:1},
+   {t:"mcq",q:"What type of room does the guest book?",o:["A single room","A twin room","A double room","A family room"],a:2},
+   {t:"text",q:"Date of arrival: the ______ of August",a:["14","14th"]},
+   {t:"mcq",q:"What extra feature does the guest request for the room?",o:["A balcony","A sea view","A bath","A larger bed"],a:1},
+   {t:"text",q:"Total price for the stay: £______",a:["270","270 pounds","£270"]},
+   {t:"text",q:"The price includes ______.",a:["breakfast"]},
+   {t:"mcq",q:"How will the guest pay?",o:["In cash","By cheque","By card","By bank transfer"],a:2},
+   {t:"text",q:"Special request: a ______ room, away from the lift.",a:["quiet"]},
+   {t:"mcq",q:"From what time can guests check in?",o:["12 noon","1 p.m.","2 p.m.","3 p.m."],a:2}
+  ]},
+{ title:"Part 2 — The Community Library Reopens", ctx:"A guide talking to visitors about a newly reopened community library. Questions 11–20.",
+  transcript:"Good morning everyone, and welcome to the reopening of the Mill Road Community Library. The library was first built in nineteen twenty-eight, and after eighteen months of building work, we think you'll love what we've done with it.\nLet me point out a few highlights. On the ground floor you'll find our brand-new children's section, with reading corners designed like little woodland dens. Just beside it is our café, called Chapter One, which serves coffee, cakes and light lunches.\nUpstairs on the first floor, we now have twenty public computers, all free to use, and six quiet study rooms that you can book for up to two hours at a time.\nA few practical points. Membership is completely free for students and for anyone under eighteen; for other adults it costs ten pounds a year. On Saturdays we open at nine and close at five — an hour later than before. If you return a book late, the fine is twenty pence per day.\nFinally, events. Our most popular session is the children's storytelling morning, which now takes place every Thursday. And we're always looking for volunteers — at the moment we especially need reading buddies to help young children practise reading after school. Do ask at the desk if you're interested.",
+  questions:[
+   {t:"mcq",q:"When was the library first built?",o:["1918","1928","1938","2008"],a:1},
+   {t:"text",q:"The new ground-floor section is for ______.",a:["children","children's","kids"]},
+   {t:"text",q:"Name of the café: ______",a:["chapter one"]},
+   {t:"text",q:"The public computers are on the ______ floor.",a:["first","1st"]},
+   {t:"text",q:"Number of quiet study rooms: ______",a:["6","six"]},
+   {t:"mcq",q:"Library membership is free for…",o:["everyone","students and under-18s","local residents only","over-60s"],a:1},
+   {t:"mcq",q:"On Saturdays, the library closes at…",o:["4 p.m.","5 p.m.","6 p.m.","8 p.m."],a:1},
+   {t:"text",q:"Fine for a late book: ______ pence per day",a:["20","twenty"]},
+   {t:"mcq",q:"Children's storytelling takes place every…",o:["Tuesday","Wednesday","Thursday","Saturday"],a:2},
+   {t:"text",q:"Volunteers are needed as ______ buddies for young children.",a:["reading"]}
+  ]},
+{ title:"Part 3 — A Research Project on Cycling", ctx:"Two students, Maya and Tom, discuss their research project with their tutor. Questions 21–30.",
+  transcript:"Tutor: So, Maya, Tom — how is the research project going?\nMaya: Quite well. We finally decided on our topic: the cycling habits of university students — why some cycle to campus and others don't.\nTutor: Good, a clear focus. How many people are you planning to survey?\nTom: We'd like two hundred students to complete our questionnaire. That should give us reliable data.\nTutor: A questionnaire is a sensible method. Any concerns?\nMaya: Yes — the response rate. In our pilot, only about a third of students replied, so our sample might be too small.\nTutor: That's common. Why not add some short interviews as well? Fifteen or twenty interviews would give you richer detail to support the numbers.\nTom: Good idea. We'll do interviews too.\nTutor: And when do you need to hand this in?\nMaya: The deadline was Monday, but we've been given an extension until Friday because the ethics form was delayed.\nTutor: Fine. How will you analyse the data?\nTom: We'll use a statistical software package the department provides — it builds the charts automatically.\nMaya: And we'll collect responses at the university entrance, where most students arrive in the morning.\nTutor: Good plan. Your final presentation should be fifteen minutes, no longer. Let's meet again next Tuesday to review your draft.",
+  questions:[
+   {t:"mcq",q:"The students' research topic is…",o:["bus safety on campus","students' cycling habits","car parking problems","exercise and health"],a:1},
+   {t:"text",q:"Planned number of survey respondents: ______",a:["200","two hundred"]},
+   {t:"text",q:"Main research method: a ______",a:["questionnaire"]},
+   {t:"mcq",q:"What problem did the pilot study reveal?",o:["The questions were too long","Too few students replied","The software failed","Students refused interviews"],a:1},
+   {t:"text",q:"The tutor suggests adding short ______ to support the numbers.",a:["interviews"]},
+   {t:"mcq",q:"The extended deadline is…",o:["Monday","Wednesday","Friday","Next Tuesday"],a:2},
+   {t:"mcq",q:"How will the students analyse their data?",o:["By hand","With statistical software","With a spreadsheet only","The tutor will do it"],a:1},
+   {t:"text",q:"Responses will be collected at the university ______.",a:["entrance"]},
+   {t:"mcq",q:"The final presentation must last…",o:["10 minutes","15 minutes","20 minutes","30 minutes"],a:1},
+   {t:"mcq",q:"The next meeting with the tutor is on…",o:["Friday","Monday","Tuesday","Thursday"],a:2}
+  ]},
+{ title:"Part 4 — Lecture: The Decline of Honeybees", ctx:"A university lecture about honeybees and the threats they face. Questions 31–40.",
+  transcript:"Good morning. In today's lecture, we're going to examine the decline of the honeybee, and why it matters far beyond the honey industry.\nFirst, some context. Honeybees pollinate roughly one third of the food we eat — fruit, vegetables, nuts and coffee all depend on them. Without bees, supermarkets would lose hundreds of products.\nSo why are bees in trouble? The single greatest threat is widely considered to be pesticides, particularly a group of chemicals used on farm crops that damage bees' ability to navigate. A second threat is a tiny parasite called the Varroa mite, which weakens whole colonies by feeding on young bees.\nYou may have heard of colony collapse disorder, first widely reported in two thousand and six, in which worker bees simply disappear from a healthy hive. One remarkable fact: bees communicate the location of flowers through a movement known as the waggle dance — but pesticide exposure disrupts this dance, so the colony finds less food.\nThe scale of the problem is serious: in some countries, the number of managed hives has fallen by forty per cent in thirty years. As a result, farmers now rent hives from beekeepers, paying to have them placed in their fields during flowering season.\nWhat can be done? Conservation groups are planting wildflower corridors along field edges to give bees safe feeding routes between habitats. Most scientists agree the priority must be protecting habitat, not just treating disease.\nNext week, we'll move on to another pollinator in decline: butterflies.",
+  questions:[
+   {t:"text",q:"Bees pollinate about one ______ of the food we eat.",a:["third","3rd"]},
+   {t:"text",q:"The greatest threat to bees is considered to be ______.",a:["pesticides"]},
+   {t:"text",q:"The parasite that weakens colonies is called the ______ mite.",a:["varroa"]},
+   {t:"mcq",q:"Colony collapse disorder was first widely reported in…",o:["1996","2001","2006","2016"],a:2},
+   {t:"text",q:"Bees communicate flower locations through the waggle ______.",a:["dance"]},
+   {t:"mcq",q:"In some countries, managed hives have fallen by…",o:["10%","25%","40%","60%"],a:2},
+   {t:"text",q:"Farmers now rent ______ from beekeepers during flowering season.",a:["hives"]},
+   {t:"text",q:"Conservation groups are planting wildflower ______ along field edges.",a:["corridors"]},
+   {t:"mcq",q:"Most scientists say the priority should be…",o:["breeding more bees","protecting habitat","banning beekeeping","importing bees"],a:1},
+   {t:"text",q:"Next week's lecture will be about ______.",a:["butterflies"]}
+  ]}
+];
+
+const LISTENING_B = [
+{ title:"Part 1 — Joining a Fitness Centre", ctx:"A conversation between a fitness centre receptionist and a man who wants to join. Questions 1–10.",
+  transcript:"Receptionist: Good afternoon, FitLife Centre, can I help you?\nDavid: Yes, I'd like to join the centre, please. Could you tell me about membership?\nReceptionist: Of course. Can I take your name first?\nDavid: David Okafor — that's O-K-A-F-O-R.\nReceptionist: Thank you, Mr Okafor. We have two types of membership: standard and premium. Standard costs thirty-five pounds a month and covers the gym only. Premium is fifty pounds a month and includes the swimming pool and all classes.\nDavid: I mainly want the gym, but I'd like the pool as well. I'll take premium, I think.\nReceptionist: Premium it is. When would you like to start?\nDavid: From the first of June, please.\nReceptionist: That's fine. There is normally a joining fee of twenty pounds, but it is free this month — a special offer. You will need to bring a passport photo for your membership card.\nDavid: OK. And what are the opening hours?\nReceptionist: We open at six in the morning on weekdays and close at ten at night. At weekends we open at eight.\nDavid: Great. Can I pay monthly by direct debit?\nReceptionist: Yes, most members do that. I will just need your bank details.",
+  questions:[
+   {t:"text",q:"Man's surname:",a:["okafor"]},
+   {t:"mcq",q:"Which membership does the man choose?",o:["Standard — gym only","Premium — gym, pool and classes","Student membership","Family membership"],a:1},
+   {t:"text",q:"Start date: the ______ of June",a:["1","1st","first"]},
+   {t:"text",q:"Premium membership cost: £______ per month",a:["50","50 pounds","£50"]},
+   {t:"mcq",q:"As well as the gym, premium membership includes…",o:["a personal trainer","the swimming pool and all classes","the sauna","free parking"],a:1},
+   {t:"text",q:"Normal joining fee: £______",a:["20","twenty","£20"]},
+   {t:"text",q:"The man must bring a ______ photo for his card.",a:["passport"]},
+   {t:"mcq",q:"On weekdays, the centre opens at…",o:["5 a.m.","6 a.m.","7 a.m.","8 a.m."],a:1},
+   {t:"mcq",q:"At weekends, the centre opens at…",o:["6 a.m.","7 a.m.","8 a.m.","9 a.m."],a:2},
+   {t:"mcq",q:"How will the man pay?",o:["In cash","By cheque","By direct debit","By credit card"],a:2}
+  ]},
+{ title:"Part 2 — The Old Town Walking Tour", ctx:"A tour guide welcoming visitors and explaining the route. Questions 11–20.",
+  transcript:"Good morning, and welcome to the Old Town Walking Tour. My name is Peter, and I'll be your guide today.\nThe tour lasts about two hours, and we start right here in the market square. Our first stop is the cathedral, which was built in the twelfth century — look out for its famous green copper roof. From there, we walk to the old prison, which closed in nineteen twenty and is now a museum. Entry to the museum is included in your ticket.\nNext, we cross the river on the stone bridge — the oldest bridge in the city, built in sixteen forty. Halfway through the tour we'll stop for coffee at a café overlooking the river, and the tour finishes at the castle, where you can climb the tower for the best view in the city.\nSome practical details. The price is twelve pounds for adults, and children under twelve go free. Tours run every day except Mondays, when the museum and castle are closed. Groups are limited to twenty people, so please book at the tourist office or online. And finally, wear comfortable shoes — the old town's streets are steep and cobbled!",
+  questions:[
+   {t:"mcq",q:"How long does the walking tour last?",o:["One hour","Two hours","Three hours","Four hours"],a:1},
+   {t:"text",q:"The tour starts in the ______ square.",a:["market"]},
+   {t:"text",q:"The cathedral was built in the ______ century.",a:["twelfth","12th"]},
+   {t:"text",q:"The old prison is now a ______.",a:["museum"]},
+   {t:"text",q:"The stone bridge was built in ______.",a:["1640"]},
+   {t:"mcq",q:"The adult price for the tour is…",o:["£8","£10","£12","£15"],a:2},
+   {t:"mcq",q:"Children under twelve…",o:["pay half price","pay full price","go free","pay £5"],a:2},
+   {t:"text",q:"There are no tours on ______.",a:["mondays","monday"]},
+   {t:"mcq",q:"The maximum group size is…",o:["10 people","15 people","20 people","25 people"],a:2},
+   {t:"text",q:"Visitors should wear comfortable ______.",a:["shoes"]}
+  ]},
+{ title:"Part 3 — A Presentation on the Town's Railway Station", ctx:"Two students, Emma and Jack, discuss their group presentation with their tutor. Questions 21–30.",
+  transcript:"Tutor: Emma, Jack — how is your group presentation coming along?\nEmma: Quite well. We've chosen our topic: the history of our town's railway station.\nJack: I wanted to do the castle, but Emma persuaded me — the station has much better sources.\nTutor: A good choice. How are you dividing the work?\nEmma: Jack is researching the nineteenth century, and I'm covering the twentieth century — the war years especially.\nJack: And we're both writing the introduction together.\nTutor: What sources are you using?\nEmma: The local library has old newspapers, and the museum has given us photographs from nineteen ten.\nTutor: Excellent. How long should the presentation be?\nJack: Twenty minutes, plus five minutes for questions at the end.\nTutor: Remember to rehearse with a timer. When do you present?\nEmma: It was going to be Thursday, but it's been moved to Friday morning because of the exams.\nTutor: Fine. And the slides?\nJack: A maximum of ten slides — our teacher said fewer slides with bigger pictures.\nTutor: Good advice. Let's check your draft together on Wednesday.",
+  questions:[
+   {t:"mcq",q:"The students' presentation is about…",o:["the town castle","the history of the railway station","the town museum","a war memorial"],a:1},
+   {t:"text",q:"Jack is researching the ______ century.",a:["nineteenth","19th"]},
+   {t:"text",q:"Emma is focusing especially on the ______ years.",a:["war"]},
+   {t:"mcq",q:"The museum's photographs date from…",o:["1890","1900","1910","1920"],a:2},
+   {t:"text",q:"One source is old ______ kept at the local library.",a:["newspapers"]},
+   {t:"mcq",q:"The presentation itself should last…",o:["10 minutes","15 minutes","20 minutes","30 minutes"],a:2},
+   {t:"text",q:"There will be ______ minutes for questions afterwards.",a:["5","five"]},
+   {t:"mcq",q:"The presentation has been moved to…",o:["Thursday afternoon","Friday morning","Friday afternoon","Monday morning"],a:1},
+   {t:"mcq",q:"The maximum number of slides is…",o:["5","10","15","20"],a:1},
+   {t:"mcq",q:"The tutor will check the draft on…",o:["Monday","Wednesday","Thursday","Friday"],a:1}
+  ]},
+{ title:"Part 4 — Lecture: The History of the Bicycle", ctx:"A lecture tracing the development of the bicycle from 1817 to the present day. Questions 31–40.",
+  transcript:"Good morning. Today we're going to trace the history of a machine so familiar that we rarely think about it: the bicycle.\nThe story begins in eighteen seventeen, in Germany, with a wooden machine you pushed along with your feet. It had two wheels, but no pedals at all — the rider simply walked or ran while sitting on it. It was heavy and slow, but it proved that two wheels in a line could balance.\nPedals were added in the eighteen sixties in France, fixed directly to the front wheel. Then, in the eighteen seventies, came the famous penny-farthing, with its enormous front wheel — sometimes a metre and a half across. It was fast, but falling off was dangerous.\nThe breakthrough came in eighteen eighty-five: the so-called safety bicycle. It had two wheels of equal size and a chain driving the rear wheel — essentially the design we still use today. Three years later, in eighteen eighty-eight, John Dunlop invented the pneumatic — air-filled — tyre, which made cycling far more comfortable.\nIn the eighteen nineties, cycling became a mass activity. For women in particular, the bicycle symbolised freedom: it allowed independent travel for the first time. Today there are more than a billion bicycles in the world, and the fastest-growing type is the electric bike, which is changing how cities think about transport.",
+  questions:[
+   {t:"text",q:"The first bicycle was made in the year ______.",a:["1817"]},
+   {t:"text",q:"The first bicycle had no ______.",a:["pedals"]},
+   {t:"mcq",q:"Pedals were first added in the…",o:["1810s","1840s","1860s","1880s"],a:2},
+   {t:"text",q:"The penny-farthing had an enormous ______ wheel.",a:["front"]},
+   {t:"mcq",q:"The safety bicycle appeared in…",o:["1870","1885","1900","1910"],a:1},
+   {t:"text",q:"On the safety bicycle, a ______ drives the rear wheel.",a:["chain"]},
+   {t:"text",q:"The pneumatic tyre was invented by ______.",a:["dunlop"]},
+   {t:"mcq",q:"For women in the 1890s, the bicycle symbolised…",o:["wealth","freedom","fashion","sport"],a:1},
+   {t:"text",q:"Today there are more than a ______ bicycles in the world.",a:["billion"]},
+   {t:"mcq",q:"The fastest-growing type of bicycle today is the…",o:["racing bike","mountain bike","electric bike","folding bike"],a:2}
+  ]}
+];
+const LISTENING_C = [
+{ title:"Part 1 — Renting a Flat", ctx:"A conversation between an estate agent and a woman looking for a flat to rent. Questions 1–10.",
+  transcript:"Agent: Good morning, City Lets. How can I help?\nSarah: Hello, I'm looking for a flat to rent near the university.\nAgent: Certainly. Can I take your name?\nSarah: Sarah Lindqvist — that's L-I-N-D-Q-V-I-S-T.\nAgent: Thank you, Miss Lindqvist. What size of flat are you looking for?\nSarah: Two bedrooms, because a friend will share with me. Our maximum budget is nine hundred pounds a month.\nAgent: We have a two-bedroom flat on Maple Street at eight hundred and fifty pounds a month. It's on the second floor.\nSarah: That sounds good. Is it furnished?\nAgent: Yes, fully furnished, including a washing machine. I'm afraid bills are not included in the rent.\nSarah: When could we move in?\nAgent: It's available from the fifteenth of September. We would need a deposit of one month's rent.\nSarah: And can we view it this week?\nAgent: Of course — how about Thursday at four o'clock?\nSarah: Perfect. See you then.",
+  questions:[
+   {t:"text",q:"Woman's surname:",a:["lindqvist"]},
+   {t:"mcq",q:"How many bedrooms does the woman want?",o:["One","Two","Three","A studio"],a:1},
+   {t:"text",q:"Maximum budget: £______ per month",a:["900","900 pounds","£900"]},
+   {t:"text",q:"Rent of the Maple Street flat: £______ per month",a:["850","850 pounds","£850"]},
+   {t:"text",q:"The flat is on ______ Street.",a:["maple"]},
+   {t:"text",q:"The flat is on the ______ floor.",a:["second","2nd"]},
+   {t:"mcq",q:"The flat is…",o:["unfurnished","partly furnished","fully furnished","furnished except for the kitchen"],a:2},
+   {t:"mcq",q:"Utility bills are…",o:["included in the rent","not included","reduced for students","free for the first year"],a:1},
+   {t:"text",q:"The flat is available from the ______ of September.",a:["15","15th","fifteenth"]},
+   {t:"mcq",q:"The viewing is arranged for…",o:["Wednesday at 3 p.m.","Thursday at 4 p.m.","Friday at 4 p.m.","Thursday at 5 p.m."],a:1}
+  ]},
+{ title:"Part 2 — The Riverside Charity Fun Run", ctx:"An organiser announcing details of an annual charity fun run. Questions 11–20.",
+  transcript:"Hello everyone, and thank you for listening. I'm here to tell you about this year's Riverside Charity Fun Run, our biggest fundraising event of the year.\nThe run takes place on Sunday the twenty-first of May, starting at nine thirty in the morning in Riverside Park. There are two distances to choose from: a five-kilometre family run, which is suitable for children, and a ten-kilometre run for more experienced runners.\nEntry costs fifteen pounds for adults and five pounds for children, and every penny goes to the children's hospital here in the city. Last year, thanks to over eight hundred runners, we raised more than twenty thousand pounds.\nEvery runner receives a free T-shirt, and there are medals for everyone who finishes. You can register online until Friday, or in person at the park office. One warning: parking near the park is very limited, so please come by bus if you can. Water stations are placed every two kilometres along the route, and a first aid team will be at the finish line. We hope to see you there!",
+  questions:[
+   {t:"mcq",q:"The fun run takes place on…",o:["Saturday 20 May","Sunday 21 May","Sunday 28 May","Saturday 21 May"],a:1},
+   {t:"text",q:"The run starts at ______ thirty in the morning.",a:["nine","9"]},
+   {t:"text",q:"The run starts in ______ Park.",a:["riverside"]},
+   {t:"mcq",q:"The longer run is…",o:["5 kilometres","8 kilometres","10 kilometres","15 kilometres"],a:2},
+   {t:"text",q:"Adult entry fee: £______",a:["15","15 pounds","£15"]},
+   {t:"text",q:"All the money goes to the children's ______.",a:["hospital"]},
+   {t:"text",q:"Last year the run raised over £______.",a:["20000","20,000","twenty thousand"]},
+   {t:"text",q:"Every runner receives a free ______.",a:["t-shirt","tshirt","t shirt"]},
+   {t:"text",q:"Online registration closes on ______.",a:["friday"]},
+   {t:"text",q:"Water stations are placed every ______ kilometres.",a:["2","two"]}
+  ]},
+{ title:"Part 3 — Planning an Essay on Social Media and Sleep", ctx:"Two students, Lucy and Ben, discuss their essay with their tutor. Questions 21–30.",
+  transcript:"Tutor: Lucy, Ben — let's talk about your essay on social media.\nLucy: We've decided to focus on how social media affects teenagers' sleep.\nBen: I suggested study habits at first, but sleep is more original.\nTutor: Agreed. What is your word limit?\nLucy: Two thousand five hundred words, and the deadline is the tenth of November.\nTutor: How will you structure the essay?\nBen: An introduction, then three main sections, and Lucy is writing the conclusion.\nLucy: We're using two recent studies from psychology journals, plus our own survey of sixty students at our college.\nTutor: A survey is a good addition. When will you collect the data?\nBen: Next week — we'll hand out questionnaires at lunchtime in the canteen.\nTutor: Remember to reference everything properly. Last time, Ben, your bibliography was incomplete.\nBen: Sorry about that. I'll use the referencing software this time.\nTutor: Good. Bring me a first draft in two weeks — on the twenty-fourth.",
+  questions:[
+   {t:"mcq",q:"The essay will focus on social media and…",o:["teenagers' study habits","teenagers' sleep","exam stress","online gaming"],a:1},
+   {t:"text",q:"Word limit: ______ words",a:["2500","2,500","two thousand five hundred"]},
+   {t:"text",q:"Deadline: the ______ of November",a:["10","10th","tenth"]},
+   {t:"mcq",q:"Who is writing the conclusion?",o:["Ben","Lucy","Both students together","The tutor"],a:1},
+   {t:"text",q:"Their survey will include ______ students.",a:["60","sixty"]},
+   {t:"text",q:"Questionnaires will be handed out in the college ______.",a:["canteen"]},
+   {t:"mcq",q:"Their sources will be…",o:["textbooks only","journal studies and their own survey","websites and blogs","interviews with teachers"],a:1},
+   {t:"text",q:"Ben needs to improve his ______.",a:["bibliography"]},
+   {t:"mcq",q:"This time, Ben will use…",o:["a dictionary","referencing software","a spellchecker","the tutor's notes"],a:1},
+   {t:"text",q:"The first draft is due on the ______.",a:["24","24th","twenty-fourth"]}
+  ]},
+{ title:"Part 4 — Lecture: The Science of Sleep", ctx:"A lecture about how sleep works and why it matters. Questions 31–40.",
+  transcript:"Good afternoon. In today's lecture, we're going to look at the science of sleep — what happens in the brain and body while we sleep, and why it matters.\nMost adults need between seven and nine hours of sleep a night. While we sleep, we pass through cycles that last about ninety minutes each. Each cycle includes light sleep, deep sleep, and a stage called REM sleep — REM stands for rapid eye movement — during which most dreaming takes place.\nDeep sleep is when the body repairs itself: muscles recover and the immune system is strengthened. REM sleep, by contrast, seems to help the brain consolidate memory — which is why sleeping after revising is far more effective than revising all night without sleep.\nTwo modern habits interfere with sleep. The first is blue light from phone and computer screens, which suppresses melatonin, the hormone that makes us feel sleepy. The second is caffeine, which can remain in the body for around six hours after a cup of coffee.\nFinally, a word about naps. A short nap of about twenty minutes can restore alertness, but longer naps often leave people feeling worse. Next week, we'll turn to dreams — why we have them, and what they might mean.",
+  questions:[
+   {t:"text",q:"Most adults need between seven and ______ hours of sleep.",a:["nine","9"]},
+   {t:"text",q:"One sleep cycle lasts about ______ minutes.",a:["90","ninety"]},
+   {t:"text",q:"Most dreaming takes place during ______ sleep.",a:["rem"]},
+   {t:"mcq",q:"During deep sleep, the body mainly…",o:["dreams","repairs itself","stores memories","processes light"],a:1},
+   {t:"text",q:"REM sleep helps the brain to consolidate ______.",a:["memory","memories"]},
+   {t:"text",q:"Blue light from screens suppresses the hormone ______.",a:["melatonin"]},
+   {t:"mcq",q:"Caffeine can stay in the body for about…",o:["1 hour","3 hours","6 hours","12 hours"],a:2},
+   {t:"text",q:"An ideal nap lasts about ______ minutes.",a:["20","twenty"]},
+   {t:"mcq",q:"The lecturer advises students to…",o:["revise all night","sleep after revising","skip morning lectures","drink coffee before bed"],a:1},
+   {t:"text",q:"Next week's lecture will be about ______.",a:["dreams"]}
+  ]}
+];
+const LISTENING_SETS=[{label:"Set A",parts:LISTENING_A},{label:"Set B",parts:LISTENING_B},{label:"Set C",parts:LISTENING_C}];
+
+/* ================= DATA: READING ================= */
+const READING_A = [
+{ title:"Passage 1 — The Return of Urban Green Spaces",
+  passage:[
+   ["A","For most of the twentieth century, city planners treated green space as a luxury. Land in growing cities was valuable, and parks, gardens and tree-lined streets were steadily replaced by offices, housing and car parks. By the 1990s, some inner-city districts had almost no public green space at all, and residents could walk for twenty minutes without passing a single tree."],
+   ["B","The costs of that neglect are now well documented. Neighbourhoods without greenery record higher summer temperatures — sometimes by as much as five degrees — because concrete and asphalt absorb and re-radiate heat. Researchers have also linked the absence of green space to higher rates of asthma, stress and depression among city residents."],
+   ["C","The turning point came when economists began to calculate the financial value of urban nature. A single mature street tree, studies showed, can remove significant quantities of air pollution, reduce flood risk by absorbing rainwater, and raise the value of nearby homes. Suddenly, parks were no longer a cost to a city; they were an investment."],
+   ["D","Today, cities compete to out-green each other. Rooftop gardens cover office blocks, abandoned railway lines have been converted into elevated walking trails, and 'pocket parks' — sometimes no bigger than a tennis court — are appearing on derelict plots between buildings. In some cities, residents can apply for funding to convert their own street."],
+   ["E","Critics, however, warn of 'green gentrification'. When a poor neighbourhood gains a beautiful park, rents nearby tend to rise, and the very residents the park was built for may be forced to move away. A park can succeed environmentally while failing socially."],
+   ["F","The challenge for the next generation of planners, therefore, is not simply to add greenery, but to add it fairly. The cities that succeed will be those that protect affordable housing alongside new parks, involve local residents in design, and treat green space as essential infrastructure — as necessary as roads, drains and power lines."]
+  ],
+  headings:["i. The financial argument for city greenery","ii. How green areas can push residents out","iii. A century of removing nature from cities","iv. Small parks in unlikely places","v. Health and climate damage from a lack of greenery","vi. The need to combine fairness with greening","vii. Why trees are disappearing worldwide"],
+  questions:[
+   {t:"heading",q:"Paragraph A",a:2},
+   {t:"heading",q:"Paragraph B",a:4},
+   {t:"heading",q:"Paragraph C",a:0},
+   {t:"heading",q:"Paragraph D",a:3},
+   {t:"heading",q:"Paragraph E",a:1},
+   {t:"heading",q:"Paragraph F",a:5},
+   {t:"tfng",q:"Some inner-city areas in the 1990s had virtually no public green space.",a:0},
+   {t:"tfng",q:"Areas without greenery can be up to ten degrees hotter in summer.",a:1},
+   {t:"tfng",q:"Economists were the first group to demand more city parks.",a:2},
+   {t:"text",q:"Complete the sentence: Concrete and asphalt make neighbourhoods hotter because they absorb and re-radiate ______.",a:["heat"]},
+   {t:"text",q:"A mature street tree can reduce flood risk by absorbing ______.",a:["rainwater","rain water"]},
+   {t:"text",q:"Parks built on small derelict plots between buildings are known as ______ parks.",a:["pocket"]},
+   {t:"text",q:"According to the writer, green space should be treated as essential ______.",a:["infrastructure"]}
+  ]},
+{ title:"Passage 2 — Microplastics: The Invisible Pollutant",
+  passage:[
+   ["A","Microplastics — fragments of plastic smaller than five millimetres — have been found almost everywhere scientists have looked: in deep ocean trenches, in Arctic ice, in drinking water and even in the air of remote mountain ranges. They originate from two main sources. Some are manufactured at that size, for use in cosmetics and industrial cleaning. Far more, however, are created when larger plastic items — bottles, bags, fishing nets and synthetic clothing — slowly break down under sunlight and wave action."],
+   ["B","The journey of a microplastic particle often begins far inland. Every time synthetic clothes are washed, thousands of tiny fibres are released into wastewater. Treatment plants filter out many of them, but a significant proportion pass through into rivers and eventually reach the sea. Rain also washes plastic dust from roads — much of it worn from car tyres — into drains and waterways."],
+   ["C","Once in the ocean, microplastics are eaten by plankton, shellfish and small fish, and so enter the food chain. Laboratory studies have shown that some chemicals attached to microplastics can harm the growth and reproduction of marine animals. Whether the same risks apply to humans who eat seafood is not yet clear; research is continuing, and scientists caution against both panic and complacency."],
+   ["D","Measuring the problem is surprisingly difficult. There is no single agreed method for counting microplastics, so results from different studies often cannot be compared. A litre of seawater from one study may be reported as containing ten times more plastic than a litre in another study, purely because the filters used had different mesh sizes."],
+   ["E","Governments have begun to respond. Several countries have banned the manufacture of cosmetic products containing plastic microbeads, and washing-machine filters that capture fibres are becoming compulsory in some markets. However, campaigners argue that such measures deal only with the smallest part of the problem, and that the real solution is to produce and discard far less plastic in the first place."]
+  ],
+  questions:[
+   {t:"matchinfo",q:"A reason why research results from different studies may not be comparable",o:["A","B","C","D","E"],a:3},
+   {t:"matchinfo",q:"A route by which plastic particles from clothing reach the sea",o:["A","B","C","D","E"],a:1},
+   {t:"matchinfo",q:"Uncertainty about the danger microplastics pose to people",o:["A","B","C","D","E"],a:2},
+   {t:"matchinfo",q:"Places where microplastics have been discovered",o:["A","B","C","D","E"],a:0},
+   {t:"matchinfo",q:"Criticism of current government action",o:["A","B","C","D","E"],a:4},
+   {t:"mcq",q:"Microplastics are defined as plastic fragments smaller than…",o:["one millimetre","five millimetres","one centimetre","five centimetres"],a:1},
+   {t:"mcq",q:"Most microplastics in the environment come from…",o:["cosmetics","industrial cleaning","larger plastic items breaking down","fishing boats"],a:2},
+   {t:"mcq",q:"Plastic dust from roads largely comes from…",o:["car tyres","road paint","plastic signs","litter"],a:0},
+   {t:"mcq",q:"Laboratory studies have shown that chemicals on microplastics can…",o:["improve fish growth","harm marine animals' growth and reproduction","make seafood safer","clean ocean water"],a:1},
+   {t:"text",q:"Summary — complete with ONE word from the passage: Synthetic clothes release thousands of tiny ______ when they are washed.",a:["fibres","fibers"]},
+   {t:"text",q:"Some countries have banned plastic ______ in cosmetic products.",a:["microbeads"]},
+   {t:"text",q:"Filters that capture fibres are being fitted to ______ machines in some markets.",a:["washing"]},
+   {t:"text",q:"Campaigners say the real solution is to produce and discard far less ______.",a:["plastic"]}
+  ]},
+{ title:"Passage 3 — What It Means to Be Bilingual",
+  passage:[
+   ["A","More than half of the world's population is believed to speak two or more languages, yet in many English-speaking countries bilingualism is still treated as unusual — even as a problem to be solved in the classroom. This attitude surprises researchers, who point out that monolingualism, not bilingualism, is the global exception."],
+   ["B","For much of the twentieth century, it was commonly believed that learning two languages confused children and slowed their development. That belief, based on flawed early studies, has been overturned. Modern research finds no evidence that bilingual children are disadvantaged; indeed, bilingual infants as young as seven months show an enhanced ability to switch attention between tasks."],
+   ["C","The most debated claim concerns the so-called 'bilingual advantage' in later life. Some studies suggest that bilingual adults perform better on tasks requiring concentration and the ability to ignore distractions, and that bilingualism may delay the symptoms of dementia by several years. Other research teams, however, have failed to reproduce these results, and the field remains divided."],
+   ["D","What is not in doubt is the economic value of languages. Employers consistently report shortages of staff who can operate in more than one language, and bilingual workers earn, on average, more than monolingual colleagues in comparable jobs. Governments that once discouraged minority languages in schools now frequently fund bilingual programmes, recognising them as an asset rather than an obstacle."],
+   ["E","Technology is adding a new twist. Machine translation is now so capable that some predict languages will no longer need to be learned at all. Most linguists disagree: translation software can convert words, they argue, but it cannot supply the cultural knowledge, humour and trust that come from speaking a language oneself. On this view, the bilingual brain will remain in demand long after the technology has matured."]
+  ],
+  questions:[
+   {t:"ynng",q:"The writer believes bilingualism is more common worldwide than monolingualism.",a:0},
+   {t:"ynng",q:"Early studies showing bilingual children were disadvantaged were methodologically sound.",a:1},
+   {t:"ynng",q:"All researchers now agree that bilingualism delays dementia.",a:1},
+   {t:"ynng",q:"Employers find it easy to recruit staff who speak more than one language.",a:1},
+   {t:"ynng",q:"The writer is confident machine translation will soon replace language learning.",a:1},
+   {t:"mcq",q:"Bilingual babies as young as seven months are better at…",o:["learning vocabulary","switching attention between tasks","recognising faces","imitating sounds"],a:1},
+   {t:"mcq",q:"Compared with monolingual colleagues, bilingual workers on average…",o:["work shorter hours","are promoted faster","earn more","change jobs more often"],a:2},
+   {t:"mcq",q:"According to most linguists, translation software cannot provide…",o:["accurate grammar","cultural knowledge and trust","faster communication","written translation"],a:1},
+   {t:"text",q:"Short answer: In many English-speaking countries, what is bilingualism still treated as? A ______ to be solved.",a:["problem"]},
+   {t:"text",q:"Flawed early studies claimed bilingualism ______ children and slowed their development. (one word)",a:["confused"]},
+   {t:"text",q:"Bilingual adults may perform better on tasks requiring concentration and ignoring ______.",a:["distractions"]},
+   {t:"text",q:"Governments now often fund bilingual programmes, recognising languages as an ______ rather than an obstacle.",a:["asset"]},
+   {t:"text",q:"Translation software can convert words but cannot supply cultural knowledge, humour and ______.",a:["trust"]},
+   {t:"text",q:"How many languages does more than half the world's population speak? ______ or more.",a:["two","2"]}
+  ]}
+];
+
+const READING_B = [
+{ title:"Passage 1 — Tea: A Drink That Changed the World",
+  passage:[
+   ["A","According to a famous Chinese legend, tea was discovered by the emperor Shen Nung in 2737 BC, when leaves from a wild tea bush blew into his pot of boiling water. Whether or not the story is true, tea was certainly drunk in China for thousands of years — at first purely as a medicine, believed to cure headaches and aid digestion, and only later as an everyday drink. By the Tang dynasty (618–907 AD), tea houses had appeared in towns across China, and tea drinking had become a refined social art."],
+   ["B","From China, tea travelled along trade routes. Buddhist monks carried it to Japan, where it became central to the tea ceremony. Much later, in the early seventeenth century, Portuguese and Dutch traders brought the first chests of tea to Europe. Because the journey was long and dangerous, tea arrived in tiny quantities and was sold at extraordinary prices — at first, a pound of tea in London cost as much as a skilled worker earned in a month."],
+   ["C","In Britain, tea began as a luxury of the rich, served in porcelain cups in aristocratic drawing rooms. High taxes on imported tea encouraged widespread smuggling, and by some estimates more tea entered the country illegally than legally. When taxes were finally cut in the 1780s, prices fell sharply. Tea became the drink of the working classes too — strong, sweet and taken with milk — and customs such as afternoon tea, introduced by a duchess who felt hungry between lunch and dinner, spread through society."],
+   ["D","Today, tea is a vast global industry. China, India, Kenya and Sri Lanka are the largest producers, and the industry employs millions of people, from small farmers to factory workers. Most tea is still picked by hand, because machines cannot select only the youngest leaves and buds, which make the finest tea. After picking, leaves are dried, rolled and heated within hours, before being graded and sold at auctions in centres such as Mombasa and Kolkata."],
+   ["E","Tea is often praised for its health effects. It contains antioxidants, which may protect the body's cells, and some studies link regular tea drinking to a lower risk of heart disease. However, tea also contains caffeine, which can disturb sleep and which some people are advised to limit. Scientists stress that the evidence is not yet conclusive: tea is no medicine, but as part of a balanced diet it appears to do more good than harm."],
+   ["F","The future of tea is less certain. The tea plant grows best within a narrow band of temperature and rainfall, and climate change is already shifting conditions in traditional growing regions — some areas are becoming too hot or too dry, while harvests elsewhere are damaged by unpredictable rain. Producers are responding by developing new, hardier varieties and by moving plantations to higher ground. At the same time, demand for speciality and organic teas is growing, offering better prices to farmers who can meet the standards."]
+  ],
+  headings:["i. How to brew the perfect cup of tea","ii. Tea's legendary beginnings in China","iii. What research says about tea and health","iv. From aristocratic luxury to everyday habit","v. The modern global tea industry","vi. Carried across continents by traders","vii. Challenges facing tea in a warming world"],
+  questions:[
+   {t:"heading",q:"Paragraph A",a:1},
+   {t:"heading",q:"Paragraph B",a:5},
+   {t:"heading",q:"Paragraph C",a:3},
+   {t:"heading",q:"Paragraph D",a:4},
+   {t:"heading",q:"Paragraph E",a:2},
+   {t:"heading",q:"Paragraph F",a:6},
+   {t:"tfng",q:"Tea was first drunk in China purely as a medicine.",a:0},
+   {t:"tfng",q:"Afternoon tea was originally a working-class custom.",a:1},
+   {t:"tfng",q:"Most tea sold in Britain is grown in Kenya.",a:2},
+   {t:"text",q:"Complete the sentence: According to legend, tea was discovered by the emperor ______.",a:["shen nung"]},
+   {t:"text",q:"In Britain, high taxes on tea encouraged widespread ______.",a:["smuggling"]},
+   {t:"text",q:"Most tea is still picked by ______, because machines cannot select the youngest leaves.",a:["hand"]},
+   {t:"text",q:"Tea contains antioxidants, but also ______, which can disturb sleep.",a:["caffeine"]}
+  ]},
+{ title:"Passage 2 — The Deep Sea: Earth's Last Frontier",
+  passage:[
+   ["A","The deep sea — the ocean below 200 metres — is the largest habitat on Earth, yet we know less about its floor than we do about the surface of the Moon. In this world there is no sunlight, temperatures hover just above freezing, and the pressure is immense: the Mariana Trench, the deepest place in the ocean, is nearly eleven thousand metres deep, and the pressure at its bottom is more than a thousand times that at the surface."],
+   ["B","Serious exploration began with the Challenger expedition of the 1870s, a British scientific voyage that spent four years measuring depths and collecting samples, and effectively founded the science of oceanography. Almost a century later, in 1960, the bathyscaphe Trieste carried two men to the bottom of the Mariana Trench — a descent of nearly eleven thousand metres that no human repeated for over fifty years."],
+   ["C","Despite the darkness and pressure, the deep sea is full of life. Many animals produce their own light, a phenomenon called bioluminescence, which they use to attract prey, communicate or confuse predators. The anglerfish, for example, dangles a glowing lure in front of its teeth. Other creatures, such as the giant squid, survived for centuries as sailors' legends before finally being filmed alive in their natural habitat."],
+   ["D","The deep seabed also holds valuable resources, including metals essential for batteries, and this has created disagreement. Mining companies argue that deep-sea mining is necessary for the green energy transition, while many scientists warn that it could destroy ecosystems we barely understand, some of which recover extremely slowly. The debate has intensified since plastic waste was found even in the Mariana Trench, showing that no part of the ocean is untouched by human activity."],
+   ["E","Why does the deep sea matter to us? First, the oceans absorb huge quantities of carbon dioxide from the atmosphere, slowing climate change. Second, deep-sea organisms are a source of new medicines: chemicals produced by some sponges, for instance, are already used in treatments for cancer. Protecting the deep sea, scientists argue, is not a luxury — it is an investment in the planet's life-support system."]
+  ],
+  questions:[
+   {t:"matchinfo",q:"A comparison between our knowledge of the deep sea and of the Moon",o:["A","B","C","D","E"],a:0},
+   {t:"matchinfo",q:"An early scientific expedition to study the oceans",o:["A","B","C","D","E"],a:1},
+   {t:"matchinfo",q:"Animals that produce their own light",o:["A","B","C","D","E"],a:2},
+   {t:"matchinfo",q:"Disagreement about extracting materials from the seabed",o:["A","B","C","D","E"],a:3},
+   {t:"matchinfo",q:"Ways in which the deep sea benefits human beings",o:["A","B","C","D","E"],a:4},
+   {t:"mcq",q:"The Mariana Trench is approximately…",o:["1,100 metres deep","11,000 metres deep","21,000 metres deep","110,000 metres deep"],a:1},
+   {t:"mcq",q:"The Trieste reached the bottom of the Mariana Trench in…",o:["the 1870s","1960","1990","2010"],a:1},
+   {t:"mcq",q:"Bioluminescence is used by deep-sea animals to…",o:["keep warm","attract prey and communicate","see colours","avoid pressure"],a:1},
+   {t:"mcq",q:"Mining companies argue that deep-sea mining is needed for…",o:["plastic production","the green energy transition","ship building","tourism"],a:1},
+   {t:"text",q:"Summary — complete with words from the passage: The oceans absorb large quantities of ______ from the atmosphere.",a:["carbon dioxide"]},
+   {t:"text",q:"Chemicals from some deep-sea ______ are used in treatments for cancer.",a:["sponges"]},
+   {t:"text",q:"The anglerfish attracts prey with a glowing ______.",a:["lure"]},
+   {t:"text",q:"Scientists were shocked to find plastic waste in the Mariana ______.",a:["trench"]}
+  ]},
+{ title:"Passage 3 — Can Money Buy Happiness?",
+  passage:[
+   ["A","The question of whether money can buy happiness is ancient, but psychologists and economists have only recently begun to answer it with data. Their findings are more subtle than a simple yes or no. Across many studies, happiness does rise as income rises — but only up to a point. Once people's basic needs are met and they feel financially secure, each additional unit of income adds less and less happiness, a pattern researchers call the saturation point. Exactly where that point lies varies considerably from country to country."],
+   ["B","How money is spent matters as much as how much is earned. In experiment after experiment, people who spent money on experiences — travel, concerts, meals with friends — reported longer-lasting happiness than those who spent the same amount on possessions. Possessions, it seems, quickly become ordinary, while experiences become part of our identity and are re-lived in memory and conversation."],
+   ["C","Perhaps most surprisingly, spending money on other people appears to make the spender happier. In one well-known experiment, participants were given money and instructed either to spend it on themselves or on someone else by the end of the day. Those who spent it on others — buying a gift, treating a friend to coffee — reported significantly greater happiness that evening, regardless of the amount involved."],
+   ["D","At the level of whole countries, richer nations do tend to report higher average happiness, but the relationship is far from perfect: some wealthy countries are less happy than their income would predict, and some poorer countries are happier. Researchers point to social factors that money alone cannot guarantee — trust in other people, personal freedom and good health all contribute strongly to national well-being."],
+   ["E","The balanced conclusion is that money matters most when it is absent. Poverty brings insecurity and stress that few other goods can compensate for. But beyond the saturation point, the evidence suggests that relationships, health and a sense of purpose contribute far more to a happy life than a larger salary. Money, in short, can buy the conditions for happiness — it cannot deliver happiness itself."]
+  ],
+  questions:[
+   {t:"ynng",q:"The writer states that happiness continues to rise indefinitely as income grows.",a:1},
+   {t:"ynng",q:"Research shows that spending money on experiences tends to produce longer-lasting happiness than buying possessions.",a:0},
+   {t:"ynng",q:"In experiments, people who spent money on others reported greater happiness.",a:0},
+   {t:"ynng",q:"The writer claims that every rich country is happier than every poor country.",a:1},
+   {t:"ynng",q:"The writer gives one exact income figure as the saturation point for all countries.",a:1},
+   {t:"mcq",q:"According to the passage, extra income has the strongest effect on happiness when people…",o:["lack basic necessities","are already wealthy","retire","live in cities"],a:0},
+   {t:"mcq",q:"Which of the following is NOT mentioned as a factor in national happiness?",o:["Trust","Personal freedom","Good health","Climate"],a:3},
+   {t:"mcq",q:"The writer's overall conclusion is that…",o:["money has no effect on happiness","money matters most to those who lack it","possessions bring lasting happiness","rich countries are always happiest"],a:1},
+   {t:"text",q:"Short answer: Happiness rises with income until people's basic ______ are met.",a:["needs"]},
+   {t:"text",q:"Spending money on ______ produces more lasting happiness than buying possessions. (one word)",a:["experiences"]},
+   {t:"text",q:"In experiments, participants who spent money on ______ reported greater happiness.",a:["others","other people"]},
+   {t:"text",q:"At national level, happiness is linked to trust, freedom and good ______.",a:["health"]},
+   {t:"text",q:"The point at which extra income adds little happiness is called the saturation ______.",a:["point"]},
+   {t:"text",q:"Beyond that point, ______ and health matter more than a larger salary.",a:["relationships"]}
+  ]}
+];
+const READING_C = [
+{ title:"Passage 1 — Farming the City",
+  passage:[
+   ["A","For most of the last century, food production moved steadily away from cities, to vast rural farms and global supply chains. Now the trend is reversing. Rooftop gardens, converted warehouses and vacant plots in the middle of major cities are producing vegetables, herbs and even fish. Supporters call it urban agriculture, and from New York to Tokyo, city governments are beginning to take it seriously."],
+   ["B","The idea is not new. During the Second World War, Britain's 'Dig for Victory' campaign turned parks, railway land and gardens into allotments. At their peak, these victory gardens supplied a significant share of the nation's vegetables, reduced dependence on dangerous shipping convoys, and lifted public morale. Similar movements appeared in the United States and elsewhere."],
+   ["C","Modern urban farms offer several advantages. Food is harvested close to where it is eaten, so it is fresher and travels far fewer 'food miles', reducing transport emissions. Green spaces cool city streets and absorb rainwater. Perhaps most importantly, community gardens bring neighbours together and teach children — many of whom have never seen food grow — where their meals actually come from."],
+   ["D","Technology is transforming what city farming can achieve. In hydroponic systems, plants grow in nutrient-rich water rather than soil, using up to 90 per cent less water than conventional farming. Vertical farms stack layers of crops in warehouses under LED lighting, producing salads all year round regardless of the weather outside. Sensors and software control light, temperature and feeding automatically."],
+   ["E","Yet critics urge realism. Urban farms currently supply only a tiny fraction of a city's food, and staple crops such as wheat and rice cannot be grown economically in warehouses. Vertical farms also consume large amounts of electricity for lighting, which can cancel out their environmental benefits unless renewable energy is used. Urban agriculture, most experts agree, is a valuable supplement to rural farming — not a replacement for it."],
+   ["F","Governments are starting to plan accordingly. Some cities now require new buildings to include green roofs, and Singapore — which imports most of its food — has set a target of producing 30 per cent of its nutritional needs locally by 2030. The cities of the future, it seems, will not just consume food; increasingly, they will grow some of it too."]
+  ],
+  headings:["i. Technology transforms indoor growing","ii. Food production returns to the city","iii. Gardens that helped win a war","iv. Why urban farms cannot feed a whole city","v. Fresher food and stronger communities","vi. Governments plan for urban food","vii. The decline of traditional farming"],
+  questions:[
+   {t:"heading",q:"Paragraph A",a:1},
+   {t:"heading",q:"Paragraph B",a:2},
+   {t:"heading",q:"Paragraph C",a:4},
+   {t:"heading",q:"Paragraph D",a:0},
+   {t:"heading",q:"Paragraph E",a:3},
+   {t:"heading",q:"Paragraph F",a:5},
+   {t:"tfng",q:"During the Second World War, allotments supplied a significant share of Britain's vegetables.",a:0},
+   {t:"tfng",q:"Vertical farms use less energy than traditional outdoor farms.",a:1},
+   {t:"tfng",q:"Most urban farms are owned by large international companies.",a:2},
+   {t:"text",q:"Complete the sentence: Wartime gardens in Britain were known as ______ gardens.",a:["victory"]},
+   {t:"text",q:"In hydroponics, plants grow in water rather than ______.",a:["soil"]},
+   {t:"text",q:"Vertical farms grow crops under LED ______.",a:["lighting","lights"]},
+   {t:"text",q:"Food grown near consumers travels fewer food ______.",a:["miles"]}
+  ]},
+{ title:"Passage 2 — The Surprising Return of Vinyl",
+  passage:[
+   ["A","Not long ago, the vinyl record was declared dead. Yet in recent years, sales of vinyl have climbed steadily, and in several major markets records now outsell CDs. Remarkably, much of the demand comes from young buyers — people in their teens and twenties who grew up with streaming and never owned a record player until now. Record shops that once struggled to survive report queues on release days."],
+   ["B","The vinyl record was invented in the late nineteenth century and dominated music sales for most of the twentieth. Its decline was rapid: first cassettes, then CDs, and finally downloads and streaming made records seem hopelessly inconvenient. By the nineteen nineties, most record companies had stopped pressing vinyl altogether, and factories closed or were demolished. Industry experts confidently predicted that the format would never return."],
+   ["C","Why, then, do people buy records? Many listeners insist that vinyl simply sounds warmer and richer than digital files, though audio engineers debate this claim. Others value the ritual: removing the record from its sleeve, placing it on the turntable and listening to an album from start to finish. The large-format artwork on record covers is also part of the appeal, as is the feeling of actually owning music rather than renting access to it."],
+   ["D","The industry, however, was not prepared for vinyl's return. Very few pressing plants survived the lean years, and those that remain cannot keep up with demand. Artists sometimes wait many months for records to be manufactured, and the cost of production has risen sharply. New factories are being built, but training staff and sourcing the old machines takes time."],
+   ["E","Vinyl's revival also raises environmental questions. Records are made from PVC, a plastic derived from oil, and manufacturing and shipping them produces carbon emissions. Streaming is not impact-free either: the data centres that deliver music use large amounts of energy. Some fans argue that the second-hand market — buying used records that might otherwise be thrown away — is the greenest way to enjoy vinyl."]
+  ],
+  questions:[
+   {t:"matchinfo",q:"A period when experts believed vinyl would never come back",o:["A","B","C","D","E"],a:1},
+   {t:"matchinfo",q:"The physical experience of playing a record",o:["A","B","C","D","E"],a:2},
+   {t:"matchinfo",q:"A shortage of factories able to manufacture records",o:["A","B","C","D","E"],a:3},
+   {t:"matchinfo",q:"A comparison of the environmental costs of vinyl and streaming",o:["A","B","C","D","E"],a:4},
+   {t:"matchinfo",q:"Young customers driving the growth in record sales",o:["A","B","C","D","E"],a:0},
+   {t:"mcq",q:"In several major markets, vinyl records now outsell…",o:["cassettes","CDs","downloads","concert tickets"],a:1},
+   {t:"mcq",q:"Many listeners describe the sound of vinyl as…",o:["louder and clearer","warmer and richer","faster","more accurate"],a:1},
+   {t:"mcq",q:"The main reason artists wait months for records is…",o:["a shortage of musicians","too few pressing plants","high postage costs","a lack of artwork"],a:1},
+   {t:"mcq",q:"According to the passage, buying second-hand records…",o:["produces the best sound","keeps records out of landfill","is more expensive","damages turntables"],a:1},
+   {t:"text",q:"Summary — complete with words from the passage: Part of vinyl's appeal is the large-format ______ on record covers.",a:["artwork"]},
+   {t:"text",q:"Records are made from a plastic called ______.",a:["pvc"]},
+   {t:"text",q:"Streaming depends on energy-hungry ______ centres.",a:["data"]},
+   {t:"text",q:"The ______ market sells used records that might otherwise be thrown away.",a:["second-hand","second hand"]}
+  ]},
+{ title:"Passage 3 — The Science of Forgetting",
+  passage:[
+   ["A","We usually treat forgetting as a failure — a lost name, a missed appointment, a fact that vanishes in an exam. Yet psychologists argue that forgetting is not a bug in the memory system but one of its essential features. Every day the brain is bombarded by trivial details; if we remembered everything, the important information would drown in the noise. Forgetting, on this view, is the brain's way of keeping memory useful."],
+   ["B","The scientific study of forgetting began with Hermann Ebbinghaus, a German psychologist who, in the 1880s, memorised thousands of nonsense syllables and tested himself at intervals. His famous forgetting curve showed that memory loss is fastest shortly after learning: within the first day, more than half of new material may be gone. After that steep drop, however, the curve flattens, and what remains can last for years."],
+   ["C","Why do we forget? Two explanations dominate. The first is decay: memories simply fade with time if they are not used. The second, which most researchers now favour, is interference: new memories compete with old ones and can overwrite them. Learning a new phone number, for example, makes the old number remarkably hard to recall — the new information actively pushes out the old."],
+   ["D","Emotion changes the picture. Events with strong emotional content — a wedding, an accident — are remembered more vividly, partly because the brain releases chemicals such as adrenaline that strengthen memory formation. But vivid does not mean accurate: studies of eyewitness testimony show that emotional memories can be distorted or even completely false, while the witness remains totally confident. This has serious implications for the legal system."],
+   ["E","Fortunately, forgetting can be fought — up to a point. Sleep is crucial: memory consolidation, the process that turns fragile new memories into stable ones, happens mainly while we sleep. Students can also exploit the 'testing effect': practising retrieving information strengthens memory far more than simply re-reading notes. And spacing revision out over days or weeks, rather than cramming, produces dramatically better long-term results."]
+  ],
+  questions:[
+   {t:"ynng",q:"The writer argues that forgetting can be beneficial.",a:0},
+   {t:"ynng",q:"Ebbinghaus found that forgetting is fastest shortly after learning.",a:0},
+   {t:"ynng",q:"Most researchers now believe memories mainly fade simply with time.",a:1},
+   {t:"ynng",q:"The writer claims that emotional memories are always accurate.",a:1},
+   {t:"ynng",q:"The writer describes an experiment proving that sleep is unnecessary for memory.",a:1},
+   {t:"mcq",q:"According to interference theory, we forget because…",o:["memories decay with age","new memories overwrite old ones","the brain lacks storage space","emotions block recall"],a:1},
+   {t:"mcq",q:"The problem with eyewitness testimony is that emotional memories…",o:["fade very quickly","can be wrong despite total confidence","are never believed in court","only last a day"],a:1},
+   {t:"mcq",q:"The 'testing effect' means that…",o:["exams cause forgetting","practising retrieval strengthens memory","re-reading notes is best","tests measure intelligence"],a:1},
+   {t:"text",q:"Short answer: Ebbinghaus plotted the famous forgetting ______.",a:["curve"]},
+   {t:"text",q:"Without forgetting, important information would drown in trivial ______.",a:["details","noise"]},
+   {t:"text",q:"Learning a new phone number can overwrite the old one through ______.",a:["interference"]},
+   {t:"text",q:"Emotional events strengthen memory partly through the chemical ______.",a:["adrenaline"]},
+   {t:"text",q:"Memory consolidation happens mainly during ______.",a:["sleep"]},
+   {t:"text",q:"Revising in sessions spread over time is called spaced ______.",a:["repetition"]}
+  ]}
+];
+const READING_SETS=[{label:"Set A",parts:READING_A},{label:"Set B",parts:READING_B},{label:"Set C",parts:READING_C}];
+
+/* ================= DATA: WRITING / SPEAKING / GRAMMAR ================= */
+const CHART_LINE_TECH=`<svg viewBox="0 0 520 220" style="width:100%;max-width:520px;background:var(--surface2);border-radius:10px" role="img" aria-label="Line chart of technology ownership 2000 to 2020">
+    <line x1="45" y1="40" x2="500" y2="40" stroke="var(--line)"/><line x1="45" y1="80" x2="500" y2="80" stroke="var(--line)"/><line x1="45" y1="120" x2="500" y2="120" stroke="var(--line)"/><line x1="45" y1="160" x2="500" y2="160" stroke="var(--line)"/><line x1="45" y1="200" x2="500" y2="200" stroke="var(--line)"/>
+    <polyline points="50,143 160,91 270,54 380,41 490,37" fill="none" stroke="#d9232e" stroke-width="3"/>
+    <polyline points="50,170 160,136 270,103 380,87 490,77" fill="none" stroke="#14213a" stroke-width="3"/>
+    <polyline points="50,204 160,158 270,104 380,70 490,51" fill="none" stroke="#0e7a5f" stroke-width="3"/>
+    <text x="50" y="215" font-size="11" fill="var(--ink2)">2000</text><text x="265" y="215" font-size="11" fill="var(--ink2)">2010</text><text x="480" y="215" font-size="11" fill="var(--ink2)">2020</text>
+    <text x="330" y="30" font-size="11" fill="#d9232e" font-weight="bold">Mobile phone</text>
+    <text x="330" y="66" font-size="11" fill="#0e7a5f" font-weight="bold">Internet access</text>
+    <text x="330" y="92" font-size="11" fill="var(--ink)" font-weight="bold">Home computer</text></svg>`;
+const CHART_BAR_VISITORS=`<svg viewBox="0 0 520 240" style="width:100%;max-width:520px;background:var(--surface2);border-radius:10px" role="img" aria-label="Bar chart of visitors to three city attractions in 2015 and 2023">
+    <line x1="45" y1="40" x2="500" y2="40" stroke="var(--line)"/><line x1="45" y1="80" x2="500" y2="80" stroke="var(--line)"/><line x1="45" y1="120" x2="500" y2="120" stroke="var(--line)"/><line x1="45" y1="160" x2="500" y2="160" stroke="var(--line)"/><line x1="45" y1="200" x2="500" y2="200" stroke="var(--ink2)"/>
+    <text x="38" y="44" font-size="11" text-anchor="end" fill="var(--ink2)">200</text><text x="38" y="84" font-size="11" text-anchor="end" fill="var(--ink2)">150</text><text x="38" y="124" font-size="11" text-anchor="end" fill="var(--ink2)">100</text><text x="38" y="164" font-size="11" text-anchor="end" fill="var(--ink2)">50</text><text x="38" y="204" font-size="11" text-anchor="end" fill="var(--ink2)">0</text>
+    <rect x="80" y="104" width="44" height="96" fill="#14213a"/><rect x="130" y="56" width="44" height="144" fill="#d9232e"/>
+    <rect x="240" y="40" width="44" height="160" fill="#14213a"/><rect x="290" y="72" width="44" height="128" fill="#d9232e"/>
+    <rect x="400" y="136" width="44" height="64" fill="#14213a"/><rect x="450" y="88" width="44" height="112" fill="#d9232e"/>
+    <text x="88" y="98" font-size="11" fill="var(--ink)">120</text><text x="138" y="50" font-size="11" fill="var(--ink)">180</text>
+    <text x="248" y="34" font-size="11" fill="var(--ink)">200</text><text x="298" y="66" font-size="11" fill="var(--ink)">160</text>
+    <text x="410" y="130" font-size="11" fill="var(--ink)">80</text><text x="456" y="82" font-size="11" fill="var(--ink)">140</text>
+    <text x="102" y="220" font-size="12" text-anchor="middle" fill="var(--ink)">City Museum</text><text x="262" y="220" font-size="12" text-anchor="middle" fill="var(--ink)">City Zoo</text><text x="422" y="220" font-size="12" text-anchor="middle" fill="var(--ink)">Art Gallery</text>
+    <rect x="356" y="12" width="12" height="12" fill="#14213a"/><text x="372" y="22" font-size="11" fill="var(--ink)">2015</text>
+    <rect x="420" y="12" width="12" height="12" fill="#d9232e"/><text x="436" y="22" font-size="11" fill="var(--ink)">2023</text>
+    <text x="48" y="22" font-size="11" fill="var(--ink2)">Visitors (thousands)</text></svg>`;
+const CHART_PIE_BUDGET=`<svg viewBox="0 0 520 252" style="width:100%;max-width:520px;background:var(--surface2);border-radius:10px" role="img" aria-label="Pie charts of a university budget in 2000 and 2020">
+    <path d="M110,105 L110,25 A80,80 0 0 1 134.7,181.1 Z" fill="#d9232e"/><path d="M110,105 L134.7,181.1 A80,80 0 0 1 45.3,152 Z" fill="#14213a"/><path d="M110,105 L45.3,152 A80,80 0 0 1 30,105 Z" fill="#0e7a5f"/><path d="M110,105 L30,105 A80,80 0 0 1 63,40.3 Z" fill="#b97a0c"/><path d="M110,105 L63,40.3 A80,80 0 0 1 110,25 Z" fill="#46536b"/>
+    <path d="M340,105 L340,25 A80,80 0 0 1 394.8,163.3 Z" fill="#d9232e"/><path d="M340,105 L394.8,163.3 A80,80 0 0 1 275.3,152 Z" fill="#14213a"/><path d="M340,105 L275.3,152 A80,80 0 0 1 260.6,115 Z" fill="#0e7a5f"/><path d="M340,105 L260.6,115 A80,80 0 0 1 275.3,58 Z" fill="#b97a0c"/><path d="M340,105 L275.3,58 A80,80 0 0 1 340,25 Z" fill="#46536b"/>
+    <text x="110" y="212" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--ink)">2000</text><text x="340" y="212" font-size="13" font-weight="bold" text-anchor="middle" fill="var(--ink)">2020</text>
+    <rect x="16" y="228" width="11" height="11" fill="#d9232e"/><text x="31" y="238" font-size="11" fill="var(--ink)">Teaching</text>
+    <rect x="106" y="228" width="11" height="11" fill="#14213a"/><text x="121" y="238" font-size="11" fill="var(--ink)">Research</text>
+    <rect x="196" y="228" width="11" height="11" fill="#0e7a5f"/><text x="211" y="238" font-size="11" fill="var(--ink)">Library</text>
+    <rect x="276" y="228" width="11" height="11" fill="#b97a0c"/><text x="291" y="238" font-size="11" fill="var(--ink)">Administration</text>
+    <rect x="396" y="228" width="11" height="11" fill="#46536b"/><text x="411" y="238" font-size="11" fill="var(--ink)">Sports facilities</text></svg>`;
+const WRITING_T1S = [
+ { title:"Writing Task 1", mins:150, short:"Technology ownership line chart", chart:CHART_LINE_TECH,
+  prompt:"The chart below shows the percentage of households in a European country owning three different types of technology between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+  rows:[["Year","Mobile phone","Home computer","Internet access"],["2000","48%","35%","18%"],["2005","72%","52%","41%"],["2010","89%","68%","66%"],["2015","95%","76%","83%"],["2020","97%","81%","92%"]] },
+ { title:"Writing Task 1", mins:150, short:"Attraction visitors bar chart", chart:CHART_BAR_VISITORS,
+  prompt:"The chart below shows the number of visitors to three attractions in a city in 2015 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+  rows:[["Attraction","2015","2023"],["City Museum","120,000","180,000"],["City Zoo","200,000","160,000"],["Art Gallery","80,000","140,000"]] },
+ { title:"Writing Task 1", mins:150, short:"University budget pie charts", chart:CHART_PIE_BUDGET,
+  prompt:"The charts below show how a university divided its annual budget between five categories in 2000 and in 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+  rows:[["Category","2000","2020"],["Teaching","45%","38%"],["Research","20%","27%"],["Library services","10%","8%"],["Administration","15%","12%"],["Sports facilities","10%","15%"]] }
+];
+const WRITING_T2S = [
+ { title:"Writing Task 2", mins:250, short:"Free university education",
+  prompt:"Some people believe that university education should be free for all students. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words." },
+ { title:"Writing Task 2", mins:250, short:"Social media and isolation",
+  prompt:"Many people believe that social media has brought people closer together, while others think it has made them more isolated. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words." },
+ { title:"Writing Task 2", mins:250, short:"Plastic containers and the environment",
+  prompt:"In many countries, plastic containers have become more common than ever and are causing serious damage to the environment. What are the causes of this problem, and what measures can be taken to solve it? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words." },
+ { title:"Writing Task 2", mins:250, short:"Competition versus cooperation",
+  prompt:"Some people think that children should be taught to compete, while others believe that learning to cooperate is more valuable. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words." },
+ { title:"Writing Task 2", mins:250, short:"Machines replacing human jobs",
+  prompt:"As technology develops, more and more jobs are being done by machines instead of people. Do the advantages of this development outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words." }
+];
+const SPEAKING = {
+  part1:["Where is your hometown, and what do you like most about it?","Do you work or are you a student? What do you enjoy about it?","How do you usually spend your weekends?","Do you prefer to spend time alone or with friends? Why?","How often do you use the internet, and what do you mainly use it for?","What kind of music do you enjoy listening to?","Do you enjoy cooking? What do you usually cook?","How often do you read books or newspapers?","What kind of weather do you like best? Why?","Would you prefer to live in a big city or a small town? Why?","What sports or exercise do you do regularly?","How do you usually travel to work or college?"],
+  cues:[
+   { short:"A memorable journey", topic:"Describe a journey you took that you remember well.", points:["where you went","who you travelled with","what happened during the journey","and explain why you remember this journey so well."],
+     part3:["Why do you think people enjoy travelling to new places?","How has travel changed compared with fifty years ago?","What are the advantages and disadvantages of tourism for a country?","Do you think virtual travel could ever replace real travel? Why / why not?","Should governments encourage people to holiday in their own country?"] },
+   { short:"A useful skill", topic:"Describe a skill you have learned that you found very useful.", points:["what the skill is","how you learned it","how long it took you to learn it","and explain why you found this skill so useful."],
+     part3:["Which skills do you think will be most important for jobs in the future?","Should schools teach practical skills such as cooking and managing money? Why / why not?","Is it easier to learn new skills as a child or as an adult? Why?","How has technology changed the way people learn new skills?","Do you think everyone should keep learning throughout their lives? Why?"] },
+   { short:"An influential person", topic:"Describe a person who has had an important influence on your life.", points:["who this person is","how you know this person","what this person has done","and explain how they have influenced your life."],
+     part3:["Who do young people usually look to as role models today?","Do you think celebrities are good role models for children? Why / why not?","How can parents influence their children's future careers?","In what ways can teachers influence students beyond the classroom?","Should famous people be responsible for setting a good example?"] },
+   { short:"A place you want to visit", topic:"Describe a place you would like to visit in the future.", points:["where this place is","how you first learned about it","what you would do there","and explain why you would like to visit this place."],
+     part3:["Why do some people prefer to visit famous places while others look for quiet ones?","What can people learn from visiting other countries?","Do you think tourism will continue to grow in the future? Why / why not?","How can tourists show respect for the places they visit?","Would you prefer to live in a popular tourist destination? Why / why not?"] }
+  ] };
+const GV = [
+ {q:"If I ______ harder last year, I would have passed the exam.",o:["study","studied","had studied","have studied"],a:2,e:"Kondisional tipe 3: If + past perfect, would have + past participle — dipakai untuk situasi yang berlawanan dengan kenyataan di masa lalu."},
+ {q:"The report must ______ by Friday afternoon.",o:["submit","be submitted","submitted","submitting"],a:1,e:"Kalimat pasif setelah kata kerja modal: must be + past participle (kata kerja bentuk ketiga)."},
+ {q:"Choose the academic word meaning 'unavoidable':",o:["optional","inevitable","temporary","scarce"],a:1,e:"Inevitable artinya pasti terjadi dan tidak bisa dihindari."},
+ {q:"She is responsible ______ training all new staff.",o:["of","to","for","with"],a:2,e:"Kolokasi: responsible for + kata benda / kata kerja-ing (bertanggung jawab atas sesuatu)."},
+ {q:"Neither the manager nor the assistants ______ aware of the change.",o:["was","were","is","has"],a:1,e:"Dengan pola neither…nor, kata kerja mengikuti subjek yang paling dekat (assistants → were)."},
+ {q:"The new policy will have a significant ______ on small businesses.",o:["effect","affect","effort","result of"],a:0,e:"Effect adalah kata benda, affect adalah kata kerja. Kolokasi yang tepat: 'have an effect on' (berpengaruh pada)."},
+ {q:"______ the bad weather, the event was a success.",o:["Although","Despite","However","Because"],a:1,e:"Despite diikuti frasa kata benda; sedangkan Although harus diikuti klausa lengkap (subjek + kata kerja)."},
+ {q:"By 2030, scientists ______ a cure for several diseases.",o:["will discover","will have discovered","discover","discovered"],a:1,e:"Future perfect dipakai untuk perbuatan yang sudah selesai sebelum suatu titik di masa depan."},
+ {q:"Choose the word closest in meaning to 'assess':",o:["ignore","evaluate","predict","describe"],a:1,e:"Assess artinya menilai atau mengevaluasi kualitas/nilai sesuatu."},
+ {q:"He denied ______ the money from the office.",o:["to take","take","taking","taken"],a:2,e:"Deny selalu diikuti kata kerja bentuk -ing: deny doing something (menyangkal melakukan sesuatu)."},
+ {q:"The committee reached a ______ after hours of discussion.",o:["consensus","consent","consequence","concept"],a:0,e:"Reach a consensus artinya mencapai kesepakatan bersama."},
+ {q:"I wish I ______ more time to prepare for the interview.",o:["have","had","will have","am having"],a:1,e:"Pola wish + past simple menyatakan penyesalan tentang keadaan saat ini."},
+ {q:"The data suggests that sales are ______ to rise next quarter.",o:["likely","probably will","maybe to","possible that"],a:0,e:"Pola 'be likely to + kata kerja' adalah pola baku dalam bahasa akademik untuk menyatakan kemungkinan."},
+ {q:"Rarely ______ such a large crowd at this stadium.",o:["we have seen","have we seen","we saw have","seen we have"],a:1,e:"Setelah kata keterangan negatif di awal kalimat, gunakan inversi (kata kerja bantu sebelum subjek): Rarely have we seen…"},
+ {q:"Choose the correct collocation: 'to ______ a decision'",o:["do","make","take part","give up"],a:1,e:"'Make a decision' adalah kolokasi yang baku (bukan 'do a decision')."},
+ {q:"The bridge, ______ was built in 1890, is still in use.",o:["that","what","which","who"],a:2,e:"Untuk klausa relatif non-defining yang merujuk benda, gunakan which — 'that' tidak dipakai setelah tanda koma."},
+ {q:"Global temperatures have risen ______ over the past century.",o:["gradually","gradual","grade","gratefully"],a:0,e:"Yang dibutuhkan adalah kata keterangan (adverb) untuk menerangkan kata kerja 'have risen'."},
+ {q:"You ______ smoke in here — it's strictly forbidden.",o:["don't have to","mustn't","needn't","wouldn't"],a:1,e:"Mustn't berarti larangan (tidak boleh); don't have to berarti tidak wajib (boleh tidak dilakukan)."},
+ {q:"The findings are consistent ______ earlier research.",o:["to","for","with","by"],a:2,e:"Kolokasi: consistent with (konsisten / sesuai dengan)."},
+ {q:"Hardly had the concert begun ______ it started to rain.",o:["than","when","then","that"],a:1,e:"Pola tetap: Hardly/Scarcely … when; sedangkan No sooner … than."},
+ {q:"The manager suggested that the meeting ______ postponed until next week.",o:["is","be","was being","will"],a:1,e:"Setelah 'suggest that…', gunakan subjunctive dengan kata kerja bentuk dasar: that the meeting be postponed."},
+ {q:"By the time we arrived at the cinema, the film ______.",o:["already started","had already started","has already started","starts"],a:1,e:"Past perfect dipakai untuk perbuatan yang sudah selesai sebelum perbuatan lain di masa lalu."},
+ {q:"Choose the word closest in meaning to 'reluctant':",o:["unwilling","confident","careless","curious"],a:0,e:"Reluctant artinya enggan atau ragu-ragu untuk melakukan sesuatu."},
+ {q:"She apologised ______ arriving late to the meeting.",o:["with","about","for","to"],a:2,e:"Kolokasi: apologise for + kata benda / kata kerja-ing (meminta maaf atas sesuatu)."},
+ {q:"The more you practise, ______ you will become.",o:["the better","better","the best","most better"],a:0,e:"Pola perbandingan berbanding lurus: The more…, the better… (semakin…, semakin…)."},
+ {q:"He was accused ______ stealing company documents.",o:["for","of","with","by"],a:1,e:"Kolokasi: accuse somebody of doing something (menuduh seseorang melakukan sesuatu)."},
+ {q:"______ he was exhausted, he finished the report before midnight.",o:["Despite","Although","In spite of","However"],a:1,e:"Although diikuti klausa lengkap; Despite / In spite of harus diikuti frasa kata benda."},
+ {q:"If only I ______ to the doctor's advice earlier.",o:["listen","had listened","listened","have listened"],a:1,e:"Pola if only + past perfect menyatakan penyesalan tentang masa lalu."},
+ {q:"The lecture was so ______ that half the audience fell asleep.",o:["bored","boring","bore","boredom"],a:1,e:"Boring menggambarkan hal yang menyebabkan rasa bosan; bored menggambarkan perasaan orangnya."},
+ {q:"Scarcely ______ the door when the telephone rang.",o:["I had closed","had I closed","I have closed","did I had closed"],a:1,e:"Setelah Scarcely di awal kalimat, gunakan inversi: Scarcely had I closed… when…"},
+ {q:"Choose the academic word meaning 'enough':",o:["sufficient","efficient","deficient","magnificent"],a:0,e:"Sufficient artinya cukup atau memadai untuk suatu keperluan."},
+ {q:"The new regulations will come ______ effect next month.",o:["to","into","in","under"],a:1,e:"Frasa tetap: come into effect artinya mulai berlaku."}
+];
+
+/* ================= DATA: SIMPLE TEST ================= */
+const SIMPLE_L = { title:"Listening (mini) — Riverside Sports Centre", ctx:"You will hear a short conversation at a sports centre. The audio plays ONCE, as in the real test. Questions 1–5.",
+  transcript:"Receptionist: Good afternoon, Riverside Sports Centre. How can I help?\nCaller: Hi, I'm interested in your evening fitness classes. What do you offer?\nReceptionist: On weekday evenings we have yoga on Mondays and Wednesdays, and spinning classes on Tuesdays and Thursdays. All classes start at half past six, except yoga on Wednesdays, which starts at seven.\nCaller: I'd like to try yoga. Is the Monday class suitable for beginners?\nReceptionist: Yes, Monday is our beginners' class. Wednesday is for more advanced students.\nCaller: Monday sounds perfect. How much does it cost?\nReceptionist: It's eight pounds per class, or thirty pounds for a monthly pass covering all classes.\nCaller: I'll take the monthly pass, please. Do I need to bring anything?\nReceptionist: Just comfortable clothes and a water bottle. We provide the mats.\nCaller: Great. My name is Daniel Reyes — R-E-Y-E-S. I'll see you on Monday.",
+  questions:[
+   {t:"mcq",q:"Which class does the caller decide to attend?",o:["Spinning on Tuesdays","Yoga on Mondays","Yoga on Wednesdays","Spinning on Thursdays"],a:1},
+   {t:"mcq",q:"The Monday yoga class is designed for…",o:["advanced students","beginners","children","instructors"],a:1},
+   {t:"text",q:"Cost of a monthly pass: £______",a:["30","30 pounds","£30"]},
+   {t:"text",q:"The caller should bring comfortable clothes and a ______ bottle.",a:["water"]},
+   {t:"text",q:"Caller's surname: ______",a:["reyes"]}
+  ]};
+const SIMPLE_R = { title:"Reading (mini) — The Rise of Urban Beekeeping",
+  paras:[
+   "Beekeeping was once associated mainly with the countryside, but in recent years it has become increasingly common in cities. Rooftops in London, Paris and New York now host thousands of hives, looked after by both hobbyists and commercial beekeepers.",
+   "Supporters argue that urban bees can be healthier than their rural cousins. Cities offer a wide variety of flowers, from parks and gardens to window boxes, and this diversity provides bees with food from early spring to late autumn. In addition, many cities have banned or restricted the pesticides that harm bees in agricultural areas.",
+   "However, experts warn that the trend has limits. If too many hives are placed in one district, the bees may compete for food, and wild pollinators such as butterflies can suffer. Urban beekeeping, they argue, is no substitute for protecting natural habitats.",
+   "Even so, the movement has clear benefits. Urban honey has become a popular local product, and keeping bees has encouraged many city residents to take a greater interest in the natural world around them."
+  ],
+  questions:[
+   {t:"mcq",q:"According to the passage, urban beekeeping has recently…",o:["declined in popularity","become more common in cities","been banned in Paris","moved back to the countryside"],a:1},
+   {t:"mcq",q:"Why can city bees be healthier than rural bees?",o:["Cities have fewer flowers","City flowers provide a long, varied food supply","Urban bees work shorter hours","Rural areas have banned all pesticides"],a:1},
+   {t:"tfng",q:"Many cities have restricted the use of pesticides.",a:0},
+   {t:"tfng",q:"Experts believe urban beekeeping can fully replace protecting natural habitats.",a:1},
+   {t:"text",q:"If too many hives are placed in one district, the bees may compete for ______.",a:["food"]}
+  ]};
+const SIMPLE_L_B = { title:"Listening (mini) — At the Dentist", ctx:"You will hear a short conversation at a dental practice. The audio plays ONCE, as in the real test. Questions 1–5.",
+  transcript:"Receptionist: Good morning, Bright Smiles Dental Practice.\nAnna: Hello, I'd like to make an appointment, please. I've had toothache since yesterday.\nReceptionist: I'm sorry to hear that. We have a free appointment today at three fifteen, or tomorrow at ten.\nAnna: Today, please — the pain is getting worse. My name is Anna Petrova.\nReceptionist: Anna Petrova... You're registered with Doctor Chen. The appointment will take about thirty minutes. Please remember to bring your insurance card.\nAnna: I will. And how much is a check-up?\nReceptionist: Thirty-five pounds — but emergency treatment may cost extra.\nAnna: That's fine. See you at three fifteen.",
+  questions:[
+   {t:"mcq",q:"Which appointment does the caller choose?",o:["Today at 3:15","Today at 10:00","Tomorrow at 10:00","Tomorrow at 3:15"],a:0},
+   {t:"text",q:"Caller's surname: ______",a:["petrova"]},
+   {t:"text",q:"The caller is registered with Doctor ______.",a:["chen"]},
+   {t:"text",q:"The appointment will take about ______ minutes.",a:["30","thirty"]},
+   {t:"text",q:"The caller should bring her ______ card.",a:["insurance"]}
+  ]};
+const SIMPLE_L_C = { title:"Listening (mini) — Tourist Information Office", ctx:"You will hear a short conversation at a tourist information office. The audio plays ONCE, as in the real test. Questions 1–5.",
+  transcript:"Assistant: Hello, can I help you?\nVisitor: Yes, I'd like some information about the boat trips on the river.\nAssistant: Of course. They leave every hour from the pier, and the trip lasts forty-five minutes. Tickets are nine pounds for adults.\nVisitor: Do I need to book in advance?\nAssistant: In July, yes — the boats are very popular. You can book here or online.\nVisitor: Then I'll book two tickets for the two o'clock boat, please. My name is Green — Michael Green.\nAssistant: Two tickets for two o'clock — that's eighteen pounds in total. The pier is just behind the station, about five minutes' walk from here.\nVisitor: Thank you very much.",
+  questions:[
+   {t:"text",q:"The boat trip lasts ______ minutes.",a:["45","forty-five"]},
+   {t:"mcq",q:"An adult ticket costs…",o:["£7","£8","£9","£11"],a:2},
+   {t:"mcq",q:"In July, visitors should…",o:["book in advance","arrive before 8 a.m.","travel in groups","pay in cash"],a:0},
+   {t:"text",q:"Total cost of two tickets: £______",a:["18","18 pounds","£18"]},
+   {t:"text",q:"The pier is just behind the ______.",a:["station"]}
+  ]};
+const SIMPLE_R_B = { title:"Reading (mini) — The Return of the Night Train",
+  paras:[
+   "Night trains, once common across Europe, almost disappeared in the early twenty-first century as cheap flights and high-speed day trains took their passengers. Many routes were closed, and sleeper carriages were sold or scrapped.",
+   "Now, however, night trains are coming back. New routes have opened between major cities such as Vienna, Paris and Stockholm, and some services sell out weeks in advance.",
+   "Supporters point to the environment. A night train journey can produce far less carbon dioxide than a flight on the same route, and passengers arrive in the city centre rather than at a distant airport. Travelling while you sleep also saves the cost of a hotel night.",
+   "The revival still faces problems. Night trains are expensive to run because each carriage carries relatively few passengers, and tickets are often more expensive than budget flights. Even so, operators believe demand will keep growing as travellers look for greener ways to move around."
+  ],
+  questions:[
+   {t:"mcq",q:"Night trains almost disappeared mainly because of…",o:["expensive tickets","cheap flights and high-speed trains","poor safety","a lack of drivers"],a:1},
+   {t:"mcq",q:"New night train routes connect cities including…",o:["London and Rome","Vienna, Paris and Stockholm","Berlin and Madrid","Oslo and Athens"],a:1},
+   {t:"tfng",q:"Night train passengers usually arrive at an airport outside the city.",a:1},
+   {t:"tfng",q:"Operators expect demand for night trains to keep growing.",a:0},
+   {t:"text",q:"Travelling by night train can save passengers the cost of a ______ night.",a:["hotel"]}
+  ]};
+const SIMPLE_R_C = { title:"Reading (mini) — Why Do We Yawn?",
+  paras:[
+   "Everyone yawns — when tired, when bored, even when we see someone else yawn. For centuries, people believed we yawn to take in more oxygen, but experiments have shown this explanation is wrong: breathing extra oxygen does not reduce yawning.",
+   "The leading modern theory is that yawning cools the brain. When we yawn, the deep breath and the stretching of the jaw increase blood flow, helping to lower the brain's temperature slightly. A cooler brain, scientists suggest, works more efficiently and keeps us alert.",
+   "Yawning is also famously contagious. Around half of adults will yawn when they watch a video of someone yawning. Interestingly, young children rarely 'catch' yawns, which suggests the behaviour is connected to empathy and social development.",
+   "Whatever its exact purpose, yawning appears in almost all animals with backbones — even fish yawn. It remains one of the body's everyday mysteries."
+  ],
+  questions:[
+   {t:"mcq",q:"The old explanation for yawning was that we need to…",o:["cool the brain","take in more oxygen","stretch the jaw","rest our eyes"],a:1},
+   {t:"mcq",q:"According to the modern theory, yawning helps to…",o:["add oxygen to the blood","cool the brain","improve hearing","strengthen the jaw"],a:1},
+   {t:"tfng",q:"Yawning increases blood flow around the brain.",a:0},
+   {t:"tfng",q:"Young children usually catch yawns from other people.",a:1},
+   {t:"text",q:"Around ______ of adults yawn when watching a video of someone yawning.",a:["half"]}
+  ]};
+const SIMPLE_LS=[{...SIMPLE_L,short:"Riverside Sports Centre"},{...SIMPLE_L_B,short:"Dentist appointment"},{...SIMPLE_L_C,short:"Tourist information office"}];
+const SIMPLE_RS=[{...SIMPLE_R,short:"Urban beekeeping"},{...SIMPLE_R_B,short:"The night train"},{...SIMPLE_R_C,short:"Why we yawn"}];
+/* Rough band estimate from a short test: percentage correct → indicative band.
+   This is NOT an official IELTS conversion — the Simple Test is too short for that. */
+function pctToBand(p){ const t=[[0.95,8.5],[0.9,8],[0.85,7.5],[0.8,7],[0.7,6.5],[0.6,6],[0.5,5.5],[0.4,5],[0.3,4.5],[0.2,4],[0.1,3.5]]; for(const [m,b] of t){ if(p>=m) return b; } return 3; }
+
+/* ================= BAND TABLES ================= */
+const BAND_L=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,2]];
+const BAND_R=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[0,2.5]];
+function rawToBand(raw,table){ for(const [min,b] of table){ if(raw>=min) return b; } return table[table.length-1][1]; }
+function roundHalf(x){ return Math.round(x*2)/2; }
+function descriptor(b){
+  if(b>=9)return"Expert user"; if(b>=8)return"Very good user"; if(b>=7)return"Good user";
+  if(b>=6)return"Competent user"; if(b>=5)return"Modest user"; if(b>=4)return"limited user".replace("l","L");
+  if(b>=3)return"Extremely limited user"; if(b>=2)return"Intermittent user"; if(b>=1)return"Non-user"; return"Did not attempt the test";
+}
+const fmtB = b => (b==null?"—":(Number.isInteger(b)?b.toFixed(1):String(b)));
+const optLetter = i => String.fromCharCode(65+i); // A, B, C, D, E, F… for any option count
+
+/* ================= RANDOMISATION =================
+   Each attempt picks one question set per section at random and shuffles
+   multiple-choice option order (the answer key is remapped to follow). */
+function shuffleArr(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+function pickOne(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function prepQs(qs){ return qs.map(q=>{ if(q.t!=="mcq") return q; const idx=shuffleArr(q.o.map((_,i)=>i)); return Object.assign({},q,{ o:idx.map(i=>q.o[i]), a:idx.indexOf(q.a) }); }); }
+function activeHeadings(){ return (S&&S.rparts?S.rparts[0]:READING_SETS[0].parts[0]).headings||[]; }
+
+/* ================= STATE ================= */
+const LS_KEY="ielts-web-history-v1";
+let history=[]; try{ history=JSON.parse(localStorage.getItem(LS_KEY)||"[]"); }catch(e){ history=[]; }
+function saveHistory(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(history)); }catch(e){} }
+let S=null; // active test state
+let timerId=null;
+
+const $=id=>document.getElementById(id);
+function show(view){
+  ["home","test","results","history","guide"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==view));
+  document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("on",b.dataset.nav===view||(view==="test"&&b.dataset.nav==="home")));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#mainNav button").forEach(b=>b.addEventListener("click",()=>{ stopTimer(); stopSpeech(); stopSpeakTimers(); stopActiveRecording(); hideMissingBanner(); show(b.dataset.nav); if(b.dataset.nav==="history")renderHistory(); if(b.dataset.nav==="home")renderHome(); }));
+
+/* ================= HOME ================= */
+const SECTIONS=[
+ {id:"listening",name:"Listening",desc:"4 parts — a conversation, a monologue, an academic discussion and a lecture. One of three full test sets (A, B or C) is chosen at random each attempt. Audio plays once only, exactly as in the real test.",chips:["40 questions","30 minutes","3 sets · random","Audio: one play"]},
+ {id:"reading",name:"Reading",desc:"3 academic passages with authentic IELTS question types: matching headings, True / False / Not Given, matching information, summary completion and more. One of three full sets is chosen at random each attempt.",chips:["40 questions","60 minutes","3 passages","3 sets · random"]},
+ {id:"writing",name:"Writing",desc:"Task 1: describe chart data (≥150 words). Task 2: essay (≥250 words). Scored with the official rubric — labelled as an estimate.",chips:["2 tasks","60 minutes","Estimate"]},
+ {id:"speaking",name:"Speaking",desc:"Interactive voice simulation: the examiner reads each question aloud in a British voice, you answer by microphone, and a speech engine estimates your band from your transcripts and voice metrics (machine estimate, not a human examiner).",chips:["3 parts","Voice answers","Machine estimate"]}
+];
+function renderHome(){
+  $("sectionCards").innerHTML=SECTIONS.map(s=>`<div class="card"><h3>${s.name}</h3><p>${s.desc}</p><div class="meta">${s.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div><button class="btn btn-navy" data-start="${s.id}">Start ${s.name}</button></div>`).join("");
+  document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>startTest("single",b.dataset.start)));
+  const full=history.filter(h=>h.mode==="full"&&h.overall!=null);
+  const latest=full.length?full[full.length-1].overall:null;
+  const best=full.length?Math.max(...full.map(h=>h.overall)):null;
+  $("homeStats").innerHTML=`
+    <div class="stat"><b>${history.length}</b><span>Attempts saved</span></div>
+    <div class="stat"><b>${latest==null?"—":fmtB(latest)}</b><span>Latest Overall Band</span></div>
+    <div class="stat"><b>${best==null?"—":fmtB(best)}</b><span>Best Overall Band</span></div>
+    <div class="stat"><b>${latest==null?"—":descriptor(latest)}</b><span>Latest descriptor</span></div>`;
+}
+
+/* ================= TIMER ================= */
+function startTimer(seconds,onTick){
+  stopTimer(); let left=seconds;
+  const render=()=>{ const m=String(Math.floor(left/60)).padStart(2,"0"), s=String(left%60).padStart(2,"0");
+    $("timerEl").textContent=m+":"+s; $("timerEl").classList.toggle("low",left<=120);
+    if(S&&S.totalSecs) $("tprogFill").style.width=Math.max(0,left/S.totalSecs*100)+"%";
+    if(onTick)onTick(left); };
+  render();
+  timerId=setInterval(()=>{ left--; render(); if(left<=0){ stopTimer(); autoSubmit(); } },1000);
+}
+function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+function stopSpeech(){ playSeq++; if(pauseTimer){ clearTimeout(pauseTimer); pauseTimer=null; } stopResumeWatch(); try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} }
+
+/* ================= BRITISH VOICE ENGINE (en-GB ONLY) =================
+   Strict British accent: ONLY voices whose lang is en-GB may be selected.
+   Priority: (1) Google UK English Female, (2) Google UK English Male,
+   (3) Microsoft Sonia Online (Natural) en-GB, (4) Microsoft Ryan Online
+   (Natural) en-GB, (5) any other en-GB Natural/Neural/Enhanced/Premium
+   voice, (6) any other en-GB voice. en-US and every other accent are
+   NEVER selected automatically. If the device has no en-GB voice at
+   all, audio stays disabled (see syncAudioUI) unless the user
+   explicitly opts in to the device's available voice.
+   Speech is sentence-by-sentence with short pauses; conversations
+   alternate a female and a male en-GB voice per speaker. */
+let pauseTimer=null, resumeTimer=null, playSeq=0;
+const voiceState={ ready:false, en:[], gb:[], fallbackPool:[], female:null, male:null, primary:null, hasGB:false, fallbackAllowed:false };
+let voicesPromise=null;
+function normLang(v){ return (v&&v.lang||"").toLowerCase().replace("_","-"); }
+function isGBVoice(v){ const l=normLang(v); return l==="en-gb"||l.indexOf("en-gb-")===0; }
+function ensureVoices(){
+  if(voicesPromise) return voicesPromise;
+  voicesPromise=new Promise(res=>{
+    if(!("speechSynthesis" in window)){ voiceState.ready=true; res(); return; }
+    const finish=()=>{ pickVoices(); voiceState.ready=true; syncAudioUI(); res(); };
+    /* Keep re-picking if the browser delivers voices late (e.g. Chrome
+       loads Google UK voices asynchronously after first paint). */
+    try{ speechSynthesis.addEventListener("voiceschanged",()=>{ if(voiceState.ready){ pickVoices(); syncAudioUI(); } }); }catch(e){}
+    if(speechSynthesis.getVoices().length){ finish(); return; }
+    let done=false;
+    const onChange=()=>{ if(done) return; if(speechSynthesis.getVoices().length){ done=true; finish(); } };
+    try{ speechSynthesis.addEventListener("voiceschanged",onChange); }catch(e){}
+    setTimeout(()=>{ if(!done){ done=true; finish(); } },1800);
+  });
+  return voicesPromise;
+}
+function gbScore(v){
+  const n=(v.name||"").toLowerCase();
+  let s=0;
+  if(n.includes("google uk english female")) s=100;
+  else if(n.includes("google uk english male")) s=99;
+  else if(n.includes("sonia")&&n.includes("microsoft")) s=98;
+  else if(n.includes("ryan")&&n.includes("microsoft")) s=97;
+  else if(n.includes("natural")||n.includes("neural")) s=86;
+  else if(n.includes("enhanced")||n.includes("premium")) s=82;
+  else s=60;
+  if(n.includes("compact")||n.includes("eloquence")) s-=25;
+  if(v.localService===false) s+=1;
+  return s;
+}
+function fallbackScore(v){
+  const n=(v.name||"").toLowerCase(), l=normLang(v);
+  let s=l.startsWith("en")?40:0;
+  if(n.includes("natural")||n.includes("neural")) s+=20;
+  if(n.includes("google")) s+=15;
+  if(n.includes("enhanced")||n.includes("premium")) s+=10;
+  if(n.includes("compact")||n.includes("eloquence")) s-=25;
+  return s;
+}
+/* Backwards-compatible alias: scoring is now British-only. */
+function voiceScore(v){ return isGBVoice(v)?gbScore(v):-1; }
+function voiceGender(v){
+  const n=(v.name||"").toLowerCase();
+  if(/female|sonia|jenny|aria|zira|hazel|susan|catherine|linda|libby|maisie|emma|ava|joanna|salli|kimberly|ivy|amy|nicole|serena|allison|samantha|karen|moira|fiona|tessa|veena|olivia|mia|abbi|bella|charlotte|hollie/.test(n)) return "f";
+  if(/male|ryan|guy|christopher|eric|david|george|brian|daniel|arthur|fred|alex|aaron|brandon|jacob|tony|alfie|thomas|elliot|ethan|noah|oliver/.test(n)) return "m";
+  return null;
+}
+function pickVoices(){
+  const all=("speechSynthesis" in window)?speechSynthesis.getVoices():[];
+  const gb=all.filter(isGBVoice);
+  voiceState.gb=gb;
+  voiceState.hasGB=gb.length>0;
+  /* Any-English pool is kept ONLY for the user's explicit opt-in; it is
+     never used automatically. */
+  voiceState.fallbackPool=all.filter(v=>normLang(v).startsWith("en")).slice().sort((a,b)=>fallbackScore(b)-fallbackScore(a));
+  let ranked=[];
+  if(voiceState.hasGB){
+    ranked=gb.slice().sort((a,b)=>gbScore(b)-gbScore(a));
+  } else if(voiceState.fallbackAllowed&&voiceState.fallbackPool.length){
+    ranked=voiceState.fallbackPool.slice();
+  }
+  /* voiceState.en lists only voices actually usable under the current
+     (strict, or explicitly opted-in) policy. */
+  voiceState.en=ranked.slice();
+  voiceState.primary=ranked[0]||null;
+  voiceState.female=ranked.find(v=>voiceGender(v)==="f")||null;
+  voiceState.male=ranked.find(v=>voiceGender(v)==="m")||null;
+}
+const FEMALE_SPEAKERS=["maya","mrs","miss","ms","emma","anna","sarah","lucy","woman","jane","claire"];
+const MALE_SPEAKERS=["tom","daniel","caller","mr","jack","ben","david","mark","paul","man","james","peter"];
+function speakerVoice(label,map,order){
+  if(map[label]) return map[label];
+  const key=label.toLowerCase();
+  let g=null;
+  if(FEMALE_SPEAKERS.some(w=>key.includes(w))) g="f";
+  else if(MALE_SPEAKERS.some(w=>key.includes(w))) g="m";
+  if(!g){ const usedF=order.filter(x=>x==="f").length, usedM=order.filter(x=>x==="m").length; g=usedF<=usedM?"f":"m"; }
+  order.push(g);
+  /* Both speakers come from the en-GB list above. If only one en-GB
+     voice exists, the second speaker reuses that same voice with a
+     slightly different pitch (0.9) — never a non-British voice. */
+  const base=(g==="f"?voiceState.female:voiceState.male)||voiceState.primary;
+  const sameVoiceCount=Object.keys(map).filter(k=>map[k].voice&&map[k].voice===base).length;
+  const pitch=!base||sameVoiceCount===0?1.0:(sameVoiceCount===1?0.9:1.1);
+  map[label]={ voice:base, pitch };
+  return map[label];
+}
+function splitSentences(text){
+  const parts=text.replace(/\s+/g," ").match(/[^.!?…]+(?:[.!?…]+["')\]]*)?/g)||[];
+  return parts.map(s=>s.trim()).filter(s=>/[a-z0-9]/i.test(s));
+}
+function buildQueue(transcript){
+  const lines=transcript.split("\n").map(l=>l.trim()).filter(Boolean);
+  const map={}, order=[], queue=[];
+  lines.forEach(line=>{
+    let speaker=null, text=line;
+    const mm=line.match(/^([A-Z][a-z]+(?: [A-Z][a-z]+)?):\s+(.*)$/);
+    if(mm){ speaker=mm[1].trim(); text=mm[2]; }
+    const sv=speaker?speakerVoice(speaker,map,order):{ voice:voiceState.primary, pitch:1.0 };
+    const sents=splitSentences(text);
+    sents.forEach((s,i)=>queue.push({ text:s, voice:sv.voice, pitch:sv.pitch, gap:i<sents.length-1?300:420 }));
+  });
+  if(queue.length) queue[queue.length-1].gap=0;
+  return queue;
+}
+function startResumeWatch(){ stopResumeWatch(); resumeTimer=setInterval(()=>{ try{ if(window.speechSynthesis&&speechSynthesis.speaking&&!speechSynthesis.paused) speechSynthesis.resume(); }catch(e){} },5000); }
+function stopResumeWatch(){ if(resumeTimer){ clearInterval(resumeTimer); resumeTimer=null; } }
+const NO_GB_MSG="British voice not found on this device: no English (United Kingdom) / en-GB voice is available, so Listening audio is disabled — no other accent will be used automatically. To hear the British voice, open this page in Chrome, or install an English (United Kingdom) voice in your device's text-to-speech / accessibility settings, then reload this page.";
+function enableFallbackOptIn(){
+  if(voiceState.fallbackAllowed) return;
+  voiceState.fallbackAllowed=true;
+  pickVoices();
+  syncAudioUI();
+}
+function syncAudioUI(){
+  if(!voiceState.ready) return;
+  const usable=voiceState.hasGB||voiceState.fallbackAllowed;
+  document.querySelectorAll("[data-play]").forEach(b=>{
+    if(S&&S.played&&S.played[b.dataset.play]) return;
+    if(usable){ b.disabled=false; b.textContent=`▶ Play Part ${+b.dataset.play+1} audio (once only)`; }
+    else { b.disabled=true; b.textContent="🔒 British (en-GB) voice not available"; }
+  });
+  const sb=$("simplePlay");
+  if(sb&&!(S&&S.played&&S.played.s)){
+    if(usable){ sb.disabled=false; sb.textContent="▶ Play audio (once only)"; }
+    else { sb.disabled=true; sb.textContent="🔒 British (en-GB) voice not available"; }
+  }
+  document.querySelectorAll(".vnote").forEach(el=>{
+    if(!usable){ el.textContent=NO_GB_MSG; el.classList.remove("hidden"); }
+    else if(voiceState.fallbackAllowed&&!voiceState.hasGB){ el.textContent="You chose to play with the voice available on this device, so this audio will not use a British accent."; el.classList.remove("hidden"); }
+    else { el.textContent=""; el.classList.add("hidden"); }
+  });
+  document.querySelectorAll(".vfallback").forEach(b=>{
+    if(!usable&&voiceState.fallbackPool.length){ b.classList.remove("hidden"); }
+    else { b.classList.add("hidden"); }
+    if(!b.dataset.bound){ b.dataset.bound="1"; b.addEventListener("click",enableFallbackOptIn); }
+  });
+}
+
+/* ================= TEST ENGINE ================= */
+function startTest(mode,section){
+  stopSpeech(); $("submitSection").classList.remove("hidden"); $("submitSection").textContent="Submit section";
+  const ls=pickOne(LISTENING_SETS), rs=pickOne(READING_SETS);
+  const w1=pickOne(WRITING_T1S), w2=pickOne(WRITING_T2S), cue=pickOne(SPEAKING.cues);
+  S={ mode, queue: mode==="full"?["listening","reading","writing","speaking"]:[section], idx:0,
+      bands:{}, raws:{}, reviews:{}, played:{}, answers:{}, locked:false,
+      lset:ls, rset:rs,
+      lparts:ls.parts.map(p=>Object.assign({},p,{questions:prepQs(p.questions)})),
+      rparts:rs.parts.map(p=>Object.assign({},p,{questions:prepQs(p.questions)})),
+      w1:w1, w2:w2,
+      speak:{ part1:shuffleArr(SPEAKING.part1).slice(0,6), cue:cue, part3:cue.part3 },
+      variant:"Listening "+ls.label+" · Reading "+rs.label+" · Writing: "+w1.short+" / "+w2.short+" · Speaking cue: "+cue.short };
+  show("test"); renderSection();
+}
+function currentSection(){ return S.queue[S.idx]; }
+function autoSubmit(){ if(S&&!S.locked){ alert2("Time is up — this section has been locked and submitted, as in the real IELTS test."); submitSection(true); } }
+function alert2(msg){ const d=document.createElement("div"); d.style.cssText="background:var(--amber-bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:600"; d.textContent=msg; $("testBody").prepend(d); }
+
+function renderSection(){
+  const sec=currentSection(); S.locked=false; S.answers={};
+  const info={listening:["Listening","40 questions · 30 minutes · each part plays ONCE",1800],
+              reading:["Reading","40 questions · 60 minutes · 3 passages",3600],
+              writing:["Writing","2 tasks · 60 minutes · Task 2 weighs more than Task 1",3600],
+              speaking:["Speaking","3 parts · simulation · approx. 11–14 minutes",840]}[sec];
+  $("testTitle").textContent=(S.mode==="full"?`Full Test — Section ${S.idx+1} of 4: `:"")+info[0];
+  $("testSub").textContent=info[1]+(sec==="listening"?" · "+S.lset.label+" (chosen at random)":sec==="reading"?" · "+S.rset.label+" (chosen at random)":""); S.totalSecs=info[2];
+  $("submitHint").textContent = S.mode==="full" ? "Semua soal wajib dijawab — submitting moves you to the next section." : "Semua soal wajib dijawab sebelum submit.";
+  hideMissingBanner();
+  if(sec==="listening")renderListening(); else if(sec==="reading")renderReading();
+  else if(sec==="writing")renderWriting(); else renderSpeaking();
+  updateProgress();
+  startTimer(info[2]);
+}
+function qHTML(q,num){
+  const name="q"+num;
+  if(q.t==="mcq"||q.t==="matchinfo"){
+    const optsHtml=q.o.map((o,i)=>{ const L=optLetter(i);
+      return `<label><input type="radio" name="${name}" value="${i}"><span>${o===L?`<b>${L}</b>`:`<b>${L}.</b> ${o}`}</span></label>`; }).join("");
+    return `<div class="q" id="qw${num}" data-qnum="${num}"><span class="qn">${num}.</span><span class="qp">${q.q}</span><div class="opts">${optsHtml}</div></div>`;
+  }
+  if(q.t==="tfng"||q.t==="ynng"){
+    const opts=q.t==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"];
+    return `<div class="q" id="qw${num}" data-qnum="${num}"><span class="qn">${num}.</span><span class="qp">${q.q}</span><div class="opts">${opts.map((o,i)=>`<label><input type="radio" name="${name}" value="${i}"><span>${o}</span></label>`).join("")}</div></div>`;
+  }
+  if(q.t==="heading"){
+    return `<div class="q" id="qw${num}" data-qnum="${num}"><span class="qn">${num}.</span><span class="qp">${q.q} — choose the correct heading:</span><br><select id="${name}"><option value="">— select heading —</option>${activeHeadings().map((h,i)=>`<option value="${i}">${h}</option>`).join("")}</select></div>`;
+  }
+  return `<div class="q" id="qw${num}" data-qnum="${num}"><span class="qn">${num}.</span><span class="qp">${q.q}</span><br><input type="text" id="${name}" autocomplete="off" placeholder="Type your answer"></div>`;
+}
+/* ---------- Education helpers: evidence + explanation per question ---------- */
+const NUMW={0:"zero",1:"one",2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine",10:"ten",11:"eleven",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen",20:"twenty",30:"thirty",40:"forty",50:"fifty",60:"sixty",70:"seventy",80:"eighty",90:"ninety",100:"hundred",200:"two hundred",800:"eight hundred",900:"nine hundred",1000:"thousand",2500:"two thousand five hundred",20000:"twenty thousand"};
+const W2N={}; Object.keys(NUMW).forEach(k=>{ W2N[NUMW[k]]=k; });
+const ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function numWords(n){
+  n=parseInt(n,10); if(isNaN(n)||n<0||n>99999) return null;
+  if(n<20) return ONES[n];
+  if(n<100) return TENS[Math.floor(n/10)]+(n%10?" "+ONES[n%10]:"");
+  if(n<1000) return ONES[Math.floor(n/100)]+" hundred"+(n%100?" and "+numWords(n%100):"");
+  if(n<20000&&(n%1000===0||n<10000)) return numWords(Math.floor(n/1000))+" thousand"+(n%1000?" "+numWords(n%1000):"");
+  return null;
+}
+function answerVariants(txt){
+  const base=String(txt).toLowerCase().replace(/[£$,]/g,"").replace(/(\d)\.(\d)/g,"$1$2").trim();
+  const vars=new Set([base]);
+  const digits=base.replace(/[^0-9]/g,"");
+  if(digits){ const w=numWords(digits); if(w){ vars.add(w); vars.add(w.replace(/ and /g," ")); } if(NUMW[digits]) vars.add(NUMW[digits]); }
+  (base.match(/\d+/g)||[]).forEach(d=>{ const w=numWords(d); if(w) vars.add(w); });
+  if(W2N[base]) vars.add(W2N[base]);
+  base.split(/\s+/).forEach(w=>{ const clean=w.replace(/[^a-z0-9]/g,""); if(clean.length>3) vars.add(clean); if(NUMW[clean]) vars.add(NUMW[clean]); if(W2N[clean]) vars.add(W2N[clean]); const dw=numWords(clean); if(dw) vars.add(dw); });
+  return [...vars].filter(v=>v&&v.length>1);
+}
+function splitSents(text){
+  if(!text) return [];
+  const parts=String(text).replace(/\n+/g," ").match(/[^.!?]+[.!?]?/g)||[];
+  return parts.map(s=>s.trim()).filter(s=>s.length>12);
+}
+function findEvidence(sourceText,q,correctText){
+  if(!sourceText) return null;
+  if((q.t==="tfng"||q.t==="ynng")&&q.a===2) return null; /* NOT GIVEN: memang tidak ada di teks */
+  const sents=splitSents(sourceText);
+  if(!sents.length) return null;
+  const vars=answerVariants(correctText);
+  const qwords=String(q.q||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>4);
+  let best=null,bestScore=0;
+  sents.forEach(s=>{
+    const sl=s.toLowerCase(); let sc=0;
+    vars.forEach(v=>{ if(sl.includes(v)) sc+=4; });
+    qwords.forEach(w=>{ if(sl.includes(w)) sc+=1; });
+    if(sc>bestScore){ bestScore=sc; best=s; }
+  });
+  return bestScore>=4?best:null;
+}
+function explainFor(q,correctText,evidence,srcLabel){
+  if(q.e) return q.e;
+  const ev=evidence?` ${srcLabel==="transkrip"?"Di transkrip":"Di teks"} disebutkan: “${evidence}”`:"";
+  if(q.t==="tfng"||q.t==="ynng"){
+    const kind=q.t==="tfng"?"TRUE / FALSE / NOT GIVEN":"YES / NO / NOT GIVEN";
+    if(q.a===0) return `Pernyataan ini sesuai dengan informasi ${srcLabel==="transkrip"?"di transkrip":"di teks"}, jadi jawabannya ${correctText}.${ev} Tips soal ${kind}: pilih ${correctText.split(" ")[0]} hanya jika ada bukti kalimat yang jelas mendukung pernyataan.`;
+    if(q.a===1) return `Pernyataan ini bertentangan dengan informasi ${srcLabel==="transkrip"?"di transkrip":"di teks"}, jadi jawabannya ${correctText} — bukan sekadar "tidak disebutkan".${ev} Perhatikan kata kunci pada pernyataan, lalu bandingkan maknanya dengan kalimat buktinya: ada detail yang sengaja dibalik/diubah.`;
+    return `Jawabannya ${correctText}: topiknya mungkin disinggung, tetapi detail spesifik pada pernyataan ini tidak pernah dinyatakan ${srcLabel==="transkrip"?"di transkrip":"di teks"}. Aturan ${kind}: kalau tidak ada kalimat yang membuktikan pernyataan itu benar atau salah, pilih NOT GIVEN — jangan menebak dari pengetahuan umum.`;
+  }
+  if(q.t==="heading"){
+    return `Heading yang tepat adalah “${correctText}” karena heading harus merangkum gagasan utama seluruh paragraf, bukan satu detail kecil di dalamnya.${evidence?` Kalimat pembuka paragraf memberi petunjuk kuat: “${evidence}”`:""} Tips: baca kalimat pertama dan terakhir paragraf, lalu cocokkan kata kuncinya dengan heading.`;
+  }
+  if(q.t==="text"){
+    return `Kata yang tepat untuk melengkapi kalimat ini adalah “${correctText}”.${ev} Tips: di IELTS, jawaban isian harus diambil persis dari ${srcLabel==="transkrip"?"transkrip":"teks"} (ejaan dan bentuk katanya sama), jadi dengarkan/baca kalimat di sekitar kata kunci soal dengan saksama.`;
+  }
+  return `Pilihan yang benar adalah “${correctText}”.${ev} Pilihan lain adalah pengecoh: biasanya kata-katanya memang muncul ${srcLabel==="transkrip"?"di rekaman":"di teks"}, tetapi tidak menjawab pertanyaan yang diajukan — selalu cocokkan pilihan dengan pertanyaan, bukan sekadar kata yang terdengar familiar.`;
+}
+function collectAnswers(questions,offset,ctx){
+  ctx=ctx||{};
+  let raw=0; const review=[];
+  questions.forEach((q,i)=>{ const num=offset+i+1; let user=null, ok=false, correctText="";
+    if(q.t==="mcq"||q.t==="matchinfo"||q.t==="tfng"||q.t==="ynng"){
+      const el=document.querySelector(`input[name="q${num}"]:checked`); user=el?parseInt(el.value):null; ok=(user===q.a);
+      correctText=q.o?q.o[q.a]:(q.t==="tfng"?["TRUE","FALSE","NOT GIVEN"][q.a]:["YES","NO","NOT GIVEN"][q.a]);
+      user=user==null?"(belum dijawab / kosong)":(q.o?q.o[user]:["TRUE","FALSE","NOT GIVEN"][user]||["YES","NO","NOT GIVEN"][user]);
+    } else if(q.t==="heading"){
+      const el=$("q"+num); user=el&&el.value!==""?parseInt(el.value):null; ok=(user===q.a);
+      correctText=activeHeadings()[q.a];
+      user=user==null?"(belum dijawab / kosong)":activeHeadings()[user];
+    } else {
+      const el=$("q"+num); const v=el?el.value.trim().toLowerCase().replace(/\s+/g," "):""; user=v||"(belum dijawab / kosong)";
+      ok=q.a.some(a=>v===a); correctText=q.a[0];
+    }
+    if(ok)raw++;
+    let evidence=null;
+    if(q.t==="heading"&&ctx.paragraphs&&ctx.paragraphs[i]){ const ss=splitSents(ctx.paragraphs[i]); evidence=ss.length?ss[0]:null; }
+    else evidence=findEvidence(ctx.source||"",q,correctText);
+    review.push({num,ok,user,correct:correctText,qtext:q.q||"",explain:explainFor(q,correctText,evidence,ctx.label||"teks"),evidence:evidence,srcLabel:ctx.label||"teks"});
+  });
+  return {raw,review};
+}
+/* ---------- Validation: semua soal wajib dijawab sebelum submit ---------- */
+function questionAnswered(q,num){
+  if(q.t==="mcq"||q.t==="matchinfo"||q.t==="tfng"||q.t==="ynng") return !!document.querySelector(`input[name="q${num}"]:checked`);
+  const el=$("q"+num); if(!el) return true;
+  return el.value!=null&&String(el.value).trim()!=="";
+}
+function missingIn(questions,offset){
+  const miss=[];
+  questions.forEach((q,i)=>{ const num=offset+i+1; if(!questionAnswered(q,num)) miss.push(num); });
+  return miss;
+}
+function showMissing(miss,totalLabel){
+  document.querySelectorAll(".q.missing").forEach(el=>el.classList.remove("missing"));
+  miss.forEach(n=>{ const w=$("qw"+n); if(w) w.classList.add("missing"); });
+  const b=$("missingBanner");
+  if(b){ b.classList.remove("hidden");
+    b.innerHTML=`<b>Belum bisa submit — masih ada ${miss.length} soal yang belum dijawab</b> (${totalLabel}). Soal yang kosong sudah ditandai merah di halaman ini. Lengkapi dulu soal nomor: <b>${miss.join(", ")}</b>.`;
+  }
+  const first=$("qw"+miss[0]);
+  if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+  updateProgress();
+}
+function hideMissingBanner(){ const b=$("missingBanner"); if(b){ b.classList.add("hidden"); b.innerHTML=""; } }
+function currentMissing(){
+  if(!S) return [];
+  if(S.mode==="simple"){
+    return [...missingIn(S.simpleL.questions,0),...missingIn(S.simpleR.questions,5),...missingIn(S.simpleGV,10)];
+  }
+  const sec=currentSection();
+  if(sec==="listening"){ let off=0,all=[]; S.lparts.forEach(p=>{ all=all.concat(missingIn(p.questions,off)); off+=p.questions.length; }); return all; }
+  if(sec==="reading"){ let off=0,all=[]; S.rparts.forEach(p=>{ all=all.concat(missingIn(p.questions,off)); off+=p.questions.length; }); return all; }
+  return [];
+}
+function updateProgress(){
+  const el=$("progressNote"); if(!el||!S) return;
+  if(S.mode==="gv"){ el.textContent=""; return; }
+  if(S.mode==="simple"){ const m=currentMissing().length; el.textContent=m?`Terjawab ${20-m} dari 20 soal · ${m} lagi belum dijawab`:"Semua 20 soal sudah dijawab — siap submit ✓"; return; }
+  const sec=currentSection();
+  if(sec==="listening"||sec==="reading"){ const m=currentMissing().length; el.textContent=m?`Terjawab ${40-m} dari 40 soal · ${m} lagi belum dijawab`:"Semua 40 soal sudah dijawab — siap submit ✓"; }
+  else if(sec==="writing"){ const w1=$("w1")?countWords($("w1").value):0, w2=$("w2")?countWords($("w2").value):0;
+    el.textContent=`Task 1: ${w1} kata · Task 2: ${w2} kata — kedua task wajib terisi`; }
+  else if(sec==="speaking"){ const total=S.speakSlots?S.speakSlots.length:0;
+    const done=S.speakSlots?S.speakSlots.filter(s=>{ const a=(S.speakAnswers||{})[s.id]; return a&&(a.transcript||a.hasAudio); }).length:0;
+    el.textContent=total?`Speaking: ${done} dari ${total} pertanyaan sudah dijawab dengan suara`:""; }
+  else el.textContent="";
+}
+
+/* ---------- Listening ---------- */
+function renderListening(){
+  let n=0;
+  $("testBody").innerHTML=S.lparts.map((part,pi)=>{
+    const qs=part.questions.map(q=>qHTML(q,++n)).join("");
+    return `<div class="qcard"><h3>${part.title}</h3><p class="ctx">${part.ctx}</p>
+      <div class="audio-box"><button class="btn btn-red btn-sm" data-play="${pi}" ${voiceState.ready?"":"disabled"}>${voiceState.ready?`▶ Play Part ${pi+1} audio (once only)`:"Loading voices…"}</button>
+      <p id="playStatus${pi}">This part plays <b>once</b>, as in the real test, in a British English (en-GB) voice — conversations use two different British speakers. The transcript stays hidden until you see your results.</p>
+      <p class="ctx vnote hidden" style="flex-basis:100%"></p>
+      <button type="button" class="btn btn-ghost btn-sm vfallback hidden" style="flex-basis:100%">Play anyway with the voice available on this device (not British)</button></div>
+      ${qs}</div>`;
+  }).join("");
+  document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>{
+    const pi=+b.dataset.play;
+    if(S.played[pi])return;
+    if(!voiceState.hasGB&&!voiceState.fallbackAllowed){ syncAudioUI(); return; }
+    S.played[pi]=true; b.disabled=true; b.textContent="▶ Playing… (already used)";
+    $("playStatus"+pi).textContent="Playing now — listen carefully, it will not repeat. Questions are below.";
+    playTTS(S.lparts[pi].transcript,pi);
+  }));
+  ensureVoices(); syncAudioUI();
+}
+function playTTS(text,pi){
+  const statusEl=pi==="S"?$("playStatusS"):$( "playStatus"+pi);
+  if(!("speechSynthesis" in window)){ if(statusEl)statusEl.textContent="Sorry — this browser has no text-to-speech voice, so audio cannot play. You can still read the transcript in your results after submitting."; return; }
+  stopSpeech();
+  const mySeq=playSeq;
+  if(statusEl)statusEl.textContent="Loading a British (en-GB) voice on your device…";
+  ensureVoices().then(()=>{
+    if(mySeq!==playSeq) return;
+    if(!voiceState.hasGB&&!voiceState.fallbackAllowed){
+      if(statusEl)statusEl.textContent=NO_GB_MSG;
+      syncAudioUI();
+      return;
+    }
+    if(!voiceState.primary){
+      if(statusEl)statusEl.textContent=NO_GB_MSG;
+      syncAudioUI();
+      return;
+    }
+    const queue=buildQueue(text);
+    if(!queue.length) return;
+    if(statusEl)statusEl.textContent="Playing now — listen carefully, it will not repeat. Questions are below.";
+    let i=0;
+    startResumeWatch();
+    const finish=()=>{ stopResumeWatch(); if(mySeq!==playSeq) return;
+      if(statusEl)statusEl.textContent="Audio finished. Answer all questions for this part before the timer ends.";
+      const b=pi==="S"?$("simplePlay"):document.querySelector(`[data-play="${pi}"]`);
+      if(b) b.textContent="✓ Played (once only)";
+    };
+    const next=()=>{
+      if(mySeq!==playSeq) return;
+      if(i>=queue.length){ finish(); return; }
+      const item=queue[i++];
+      const u=new SpeechSynthesisUtterance(item.text);
+      if(item.voice){ u.voice=item.voice; }
+      u.lang="en-GB";
+      u.rate=0.93; u.pitch=item.pitch||1.0; u.volume=1;
+      let advanced=false;
+      const advance=()=>{ if(advanced) return; advanced=true; if(mySeq!==playSeq) return; pauseTimer=setTimeout(next,item.gap); };
+      u.onend=advance;
+      u.onerror=e=>{ if(e.error==="canceled"||e.error==="interrupted") return; advance(); };
+      speechSynthesis.speak(u);
+    };
+    next();
+  });
+}
+
+/* ---------- Reading ---------- */
+function renderReading(){
+  let n=0;
+  $("testBody").innerHTML=S.rparts.map(p=>{
+    const pass=`<div class="passage">${p.passage.map(([L,t])=>`<p><span class="pl">${L}</span>${t}</p>`).join("")}</div>`;
+    const qs=p.questions.map(q=>qHTML(q,++n)).join("");
+    return `<div class="qcard"><h3>${p.title}</h3>${pass}${qs}</div>`;
+  }).join("");
+}
+
+/* ---------- Writing ---------- */
+function renderWriting(){
+  const tbl=`<table class="data"><tr>${S.w1.rows[0].map(h=>`<th>${h}</th>`).join("")}</tr>${S.w1.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+  const chart=S.w1.chart;
+  $("testBody").innerHTML=`
+   <div class="qcard"><h3>${S.w1.title} — at least ${S.w1.mins} words</h3><p class="ctx">${S.w1.prompt}</p>${chart}${tbl}
+     <textarea class="essay" id="w1" placeholder="Write your Task 1 response here…"></textarea>
+     <div class="wc under" id="wc1">0 words (minimum 150)</div>
+     <button class="btn btn-ghost btn-sm" data-est="1" style="margin-top:8px">Estimate my band from this text</button>
+     <div class="rubric" id="rub1"></div></div>
+   <div class="qcard"><h3>${S.w2.title} — at least ${S.w2.mins} words</h3><p class="ctx">${S.w2.prompt}</p>
+     <textarea class="essay" id="w2" placeholder="Write your Task 2 essay here…"></textarea>
+     <div class="wc under" id="wc2">0 words (minimum 250)</div>
+     <button class="btn btn-ghost btn-sm" data-est="2" style="margin-top:8px">Estimate my band from this text</button>
+     <div class="rubric" id="rub2"></div></div>
+   <p class="note" style="margin-top:12px">Writing bands here are <b>estimates</b>: a heuristic reads length, paragraphing, sentence variety and linking words, and you can adjust each official criterion yourself. In the real exam, certified examiners mark your work.</p>`;
+  rubricHTML("rub1",1); rubricHTML("rub2",2);
+  [["w1","wc1",150],["w2","wc2",250]].forEach(([ta,wc,min])=>{
+    $(ta).addEventListener("input",()=>{ const c=countWords($(ta).value); const el=$(wc);
+      el.textContent=`${c} words (minimum ${min})`; el.className="wc "+(c>=min?"ok":"under"); });
+  });
+  document.querySelectorAll("[data-est]").forEach(b=>b.addEventListener("click",()=>{
+    const t=+b.dataset.est; const est=writingHeuristic($("w"+t).value, t===1?150:250);
+    setRubric(t,est); b.textContent=`Heuristic estimate: Band ${fmtB(roundHalf(est.reduce((a,b)=>a+b,0)/4))} — adjust the sliders if you disagree`;
+  }));
+}
+function countWords(t){ const m=t.trim().match(/\S+/g); return m?m.length:0; }
+const RUBRICS=[["ta","Task Achievement / Response","Covers the task, clear position/overview, ideas developed"],["cc","Coherence & Cohesion","Paragraphing, linking words, logical flow"],["lr","Lexical Resource","Vocabulary range, collocation, spelling"],["gr","Grammatical Range & Accuracy","Sentence variety, punctuation, error control"]];
+function rubricHTML(id,task){
+  $(id).innerHTML=RUBRICS.map(([k,name,desc])=>`<div class="rub"><label>${name}<span id="rv${task}${k}">6.0</span></label><input type="range" min="3" max="9" step="0.5" value="6" id="r${task}${k}" data-touched="0"><p>${desc}</p><span class="rub-state" id="rs${task}${k}">${task==="S"?"Opsional — geser bila ingin menilai dirimu sendiri (band ditentukan mesin penilai suara)":"Geser slider untuk menyesuaikan nilai"}</span></div>`).join("");
+  RUBRICS.forEach(([k])=>{ const inp=$("r"+task+k); inp.addEventListener("input",e=>{ $("rv"+task+k).textContent=fmtB(+e.target.value);
+    e.target.dataset.touched="1";
+    const rub=e.target.closest(".rub"); if(rub) rub.classList.remove("untouched");
+    const st=$("rs"+task+k); if(st){ st.textContent="Sudah dinilai ✓"; st.classList.add("done"); }
+    updateProgress(); }); });
+}
+function setRubric(task,vals){ RUBRICS.forEach(([k],i)=>{ $("r"+task+k).value=vals[i]; $("rv"+task+k).textContent=fmtB(vals[i]); }); }
+function getRubric(task){ return RUBRICS.map(([k])=>+$("r"+task+k).value); }
+function writingHeuristic(text,min){
+  const words=countWords(text); const paras=text.split(/\n\s*\n/).filter(x=>x.trim()).length;
+  const sents=(text.match(/[.!?]+/g)||[]).length||1; const avgLen=words/sents;
+  const links=(text.toLowerCase().match(/\b(however|moreover|furthermore|in addition|overall|in conclusion|firstly|secondly|on the other hand|as a result|in contrast|for example|in my opinion)\b/g)||[]).length;
+  const uniq=new Set(text.toLowerCase().match(/[a-z']+/g)||[]).size; const ratio=words?uniq/words:0;
+  let base=5.0;
+  if(words>=min)base+=0.7; else if(words>=min*0.75)base+=0.2; else base-=0.8;
+  if(paras>=3)base+=0.4; else if(paras===2)base+=0.1; else base-=0.3;
+  if(avgLen>=12&&avgLen<=26)base+=0.4; if(links>=4)base+=0.4; else if(links>=2)base+=0.2;
+  if(ratio>0.45)base+=0.4; else if(ratio>0.35)base+=0.2;
+  const clamp=v=>Math.max(3,Math.min(8.5,roundHalf(v)));
+  return [clamp(base),clamp(base+(paras>=3?0.2:-0.2)),clamp(base+(ratio>0.4?0.2:0)),clamp(base+(avgLen>=12&&avgLen<=26?0.2:-0.1))];
+}
+
+/* ---------- Speaking ----------
+   Timer khusus Part 2 (persiapan 1 menit & bicara 2 menit) DIHAPUS atas
+   permintaan user — tidak ada lagi interval per-tombol di section ini,
+   jadi stopSpeakTimers() kini no-op yang dipertahankan hanya supaya
+   pemanggil lama (navigasi, submit, quit) tetap aman. Timer keseluruhan
+   section (14:00) tetap berjalan lewat timerId biasa. */
+function stopSpeakTimers(){ /* tidak ada timer Part 2 lagi — sengaja kosong */ }
+function speakExaminer(text){
+  if(!("speechSynthesis" in window)) return;
+  stopSpeech();
+  const mySeq=playSeq;
+  ensureVoices().then(()=>{
+    if(mySeq!==playSeq) return;
+    if(!voiceState.hasGB&&!voiceState.fallbackAllowed){ syncAudioUI(); return; }
+    if(!voiceState.primary){ syncAudioUI(); return; }
+    const sents=splitSentences(text); if(!sents.length) return;
+    let i=0; startResumeWatch();
+    const next=()=>{
+      if(mySeq!==playSeq){ stopResumeWatch(); return; }
+      if(i>=sents.length){ stopResumeWatch(); return; }
+      const u=new SpeechSynthesisUtterance(sents[i++]);
+      u.voice=voiceState.primary; u.lang="en-GB"; u.rate=0.95; u.pitch=1; u.volume=1;
+      let adv=false;
+      const go=()=>{ if(adv) return; adv=true; if(mySeq!==playSeq) return; pauseTimer=setTimeout(next,260); };
+      u.onend=go;
+      u.onerror=e=>{ if(e.error==="canceled"||e.error==="interrupted") return; go(); };
+      try{ speechSynthesis.speak(u); }catch(e){ stopResumeWatch(); }
+    };
+    next();
+  });
+}
+function speakSlot(slot){
+  let prefix="";
+  if(slot.id==="p1-0") prefix="Part 1. ";
+  else if(slot.id==="p2") prefix="Part 2. ";
+  else if(slot.id==="p3-0") prefix="Part 3. ";
+  speakExaminer(prefix+slot.speak);
+}
+/* ---------- Voice answers: SpeechRecognition (Chrome) or MediaRecorder fallback ---------- */
+let activeRec=null;
+function slotEl(attr,id){ return document.querySelector(`[data-${attr}="${id}"]`); }
+function startVolMon(stream,store){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC||!stream) return;
+    const ctx=new AC(); const src=ctx.createMediaStreamSource(stream);
+    const an=ctx.createAnalyser(); an.fftSize=512; src.connect(an);
+    const buf=new Uint8Array(an.fftSize); store.samples=[];
+    store.timer=setInterval(()=>{ try{ an.getByteTimeDomainData(buf); let s=0; for(let i=0;i<buf.length;i++){ const d=(buf[i]-128)/128; s+=d*d; } store.samples.push(Math.sqrt(s/buf.length)); }catch(e){} },120);
+    store.ctx=ctx;
+  }catch(e){}
+}
+function stopVolMon(store){
+  if(store.timer){ clearInterval(store.timer); store.timer=null; }
+  if(store.ctx){ try{ store.ctx.close(); }catch(e){} store.ctx=null; }
+  const sm=store.samples||[];
+  if(sm.length<3) return {silence:null,stability:null,speech:null};
+  const silence=sm.filter(v=>v<0.015).length/sm.length;
+  const voiced=sm.filter(v=>v>=0.015);
+  let stability=null;
+  if(voiced.length>2){ const mean=voiced.reduce((a,b)=>a+b,0)/voiced.length; const sd=Math.sqrt(voiced.reduce((a,b)=>a+(b-mean)*(b-mean),0)/voiced.length); stability=Math.max(0,Math.min(1,1-(mean?sd/mean:1))); }
+  return { silence:Math.round(silence*100)/100, stability:stability==null?null:Math.round(stability*100)/100, speech:Math.round((1-silence)*100)/100 };
+}
+function stopActiveRecording(){
+  if(!activeRec) return; const r=activeRec;
+  try{ if(r.rec) r.rec.stop(); }catch(e){}
+  try{ if(r.mr&&r.mr.state!=="inactive") r.mr.stop(); }catch(e){}
+  setTimeout(()=>{ if(!r.done&&r.force) r.force(); },800);
+}
+function toggleRecord(slotId){
+  if(activeRec){ const cur=activeRec.slotId; stopActiveRecording(); if(cur===slotId) return; }
+  setTimeout(()=>startRecording(slotId),activeRec?350:0);
+}
+function startRecording(slotId){
+  if(!S) return;
+  const status=slotEl("slotstatus",slotId), btn=slotEl("record",slotId), tbox=slotEl("transcript",slotId);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const t0=Date.now();
+  const store={samples:[],timer:null,ctx:null};
+  const r={slotId:slotId,type:"rec",done:false,stream:null,force:null};
+  activeRec=r;
+  if(btn) btn.textContent="■ Berhenti & simpan jawaban";
+  if(status) status.textContent="Merekam… bicaralah dalam Bahasa Inggris sekarang. Tekan tombol yang sama untuk berhenti.";
+  if(tbox){ tbox.classList.remove("hidden"); if(!tbox.textContent) tbox.textContent="…"; }
+  const finalize=data=>{
+    if(r.done) return; r.done=true; if(activeRec===r) activeRec=null;
+    const vol=stopVolMon(store);
+    if(r.stream){ r.stream.getTracks().forEach(t=>{ try{ t.stop(); }catch(e){} }); }
+    const dur=Math.max(1,Math.round((Date.now()-t0)/1000));
+    const ans={ transcript:(data.transcript||"").trim(), durationSec:dur,
+      confidence:(data.confidence!=null?data.confidence:null),
+      silence:vol.silence, stability:vol.stability, speechRatio:vol.speech,
+      source:r.type, hasAudio:true, audioUrl:data.audioUrl||null };
+    ans.words=ans.transcript?ans.transcript.split(/\s+/).filter(Boolean).length:0;
+    S.speakAnswers[slotId]=ans;
+    const w=$("slot-"+slotId); if(w) w.classList.remove("missing");
+    const b2=slotEl("record",slotId); if(b2) b2.textContent="● Rekam ulang jawaban";
+    const st=slotEl("slotstatus",slotId);
+    if(st) st.textContent=`✓ Jawaban tersimpan — ${ans.words?ans.words+" kata · ":""}${dur} detik${ans.source==="rec"?" · mode rekaman audio (tanpa transkrip)":""}. Kamu bisa merekam ulang bila perlu.`;
+    const tb=slotEl("transcript",slotId);
+    if(tb){ tb.classList.remove("hidden"); tb.textContent=ans.transcript?ans.transcript:"(Browser ini tidak menyediakan transkrip otomatis — jawabanmu tersimpan sebagai rekaman audio di bawah. Penilaian transkrip penuh membutuhkan Chrome.)"; }
+    const pb=slotEl("playback",slotId);
+    if(pb&&ans.audioUrl){ pb.innerHTML=""; const au=document.createElement("audio"); au.controls=true; au.src=ans.audioUrl; au.style.width="100%"; au.style.marginTop="8px"; pb.appendChild(au); }
+    updateProgress();
+    const nxt=(S.speakSlots||[]).find(s=>{ const a=S.speakAnswers[s.id]; return s.id!==slotId&&(!a||(!a.transcript&&!a.hasAudio)); });
+    if(nxt) setTimeout(()=>{ if(S&&$("slot-"+nxt.id)) speakSlot(nxt); },900);
+  };
+  r.force=()=>finalize({transcript:"",confidence:null});
+  const gum=(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?navigator.mediaDevices.getUserMedia({audio:true}):Promise.reject(new Error("no-gum"));
+  if(SR){
+    let rec=null;
+    try{ rec=new SR(); }catch(e){ rec=null; }
+    if(rec){
+      r.type="sr"; r.rec=rec;
+      rec.lang="en-GB"; rec.continuous=true; rec.interimResults=true;
+      let finalText="", confSum=0, confN=0, errMsg="";
+      r.force=()=>finalize({transcript:finalText,confidence:confN?Math.round(confSum/confN*100)/100:null});
+      rec.onresult=e=>{
+        let interim="";
+        for(let i=e.resultIndex;i<e.results.length;i++){ const res=e.results[i];
+          if(res.isFinal){ finalText+=(res[0].transcript||"")+" "; if(typeof res[0].confidence==="number"&&res[0].confidence>0){ confSum+=res[0].confidence; confN++; } }
+          else interim+=res[0].transcript||"";
+        }
+        const tb=slotEl("transcript",slotId);
+        if(tb) tb.textContent=(finalText+interim).trim()||"…";
+      };
+      rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed") errMsg="Izin mikrofon ditolak — aktifkan izin mic untuk situs ini di browser, lalu tekan Rekam lagi."; };
+      rec.onend=()=>{ r.force(); if(errMsg){ const st=slotEl("slotstatus",slotId); if(st) st.textContent=errMsg; } };
+      gum.then(stream=>{ r.stream=stream; startVolMon(stream,store); }).catch(()=>{});
+      try{ rec.start(); }catch(e){ r.force(); }
+      return;
+    }
+  }
+  /* Fallback: MediaRecorder (audio saja) + analisis durasi/sunyi */
+  r.type="rec";
+  gum.then(stream=>{
+    r.stream=stream; startVolMon(stream,store);
+    const st=slotEl("slotstatus",slotId);
+    if(st) st.textContent="Merekam (mode rekaman audio)… bicaralah sekarang. Browser ini tidak mendukung transkrip suara otomatis, jadi Fluency dinilai dari durasi & pola sunyi; penilaian transkrip penuh membutuhkan Chrome.";
+    if(!window.MediaRecorder){ finalize({transcript:"",confidence:null}); return; }
+    let mr=null; try{ mr=new MediaRecorder(stream); }catch(e){ finalize({transcript:"",confidence:null}); return; }
+    r.mr=mr; const chunks=[];
+    mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+    mr.onstop=()=>{ let url=null; try{ url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||"audio/webm"})); }catch(e){} finalize({transcript:"",confidence:null,audioUrl:url}); };
+    try{ mr.start(250); }catch(e){ finalize({transcript:"",confidence:null}); }
+  }).catch(()=>{
+    if(activeRec===r) activeRec=null;
+    const st=slotEl("slotstatus",slotId); if(st) st.textContent="Mikrofon tidak bisa diakses — periksa izin mic di browser, lalu tekan Rekam lagi.";
+    const b2=slotEl("record",slotId); if(b2) b2.textContent="● Rekam jawaban saya";
+  });
+}
+/* ---------- Mesin penilai Speaking (estimasi dari transkrip + metrik audio) ---------- */
+const LINKERS=["however","because","for example","for instance","firstly","secondly","moreover","furthermore","in addition","on the other hand","as a result","in conclusion","in my opinion","although","in fact","overall","also","but"];
+const SUBORD=["although","because","which","who","if","when","while","that","unless","since","after","before","even though","so that","whereas"];
+const ACADEMIC=["achieve","advantage","although","approach","benefit","challenge","community","consequence","consider","contribute","culture","development","different","economy","education","environment","evidence","experience","factor","government","however","important","increase","individual","influence","knowledge","modern","necessary","opportunity","particular","population","process","provide","range","require","research","resource","significant","society","specific","technology","traditional","transport","various","available","complex","create","design","future","global","history","local","natural","popular","private","public","quality","recent","similar","social","special","useful"];
+function bandFromPoints(x,pts){
+  if(x<=pts[0][0]) return pts[0][1];
+  for(let i=1;i<pts.length;i++){ if(x<=pts[i][0]){ const x0=pts[i-1][0],b0=pts[i-1][1],x1=pts[i][0],b1=pts[i][1]; return b0+(b1-b0)*(x-x0)/(x1-x0); } }
+  return pts[pts.length-1][1];
+}
+function scoreSpeakingAnswers(){
+  const slots=S.speakSlots||[]; const answers=S.speakAnswers||{};
+  const done=slots.map(s=>({slot:s,ans:answers[s.id]})).filter(x=>x.ans&&(x.ans.transcript||x.ans.hasAudio));
+  const allText=done.map(x=>x.ans.transcript||"").join(" ").trim();
+  const lower=" "+allText.toLowerCase()+" ";
+  const words=allText?(allText.toLowerCase().match(/[a-z']+/g)||[]):[];
+  const totalWords=words.length;
+  const totalDur=done.reduce((a,x)=>a+(x.ans.durationSec||0),0)||1;
+  const confs=done.filter(x=>x.ans.confidence!=null).map(x=>x.ans.confidence);
+  const avgConf=confs.length?confs.reduce((a,b)=>a+b,0)/confs.length:null;
+  const stabs=done.filter(x=>x.ans.stability!=null).map(x=>x.ans.stability);
+  const avgStab=stabs.length?stabs.reduce((a,b)=>a+b,0)/stabs.length:null;
+  const sils=done.filter(x=>x.ans.silence!=null).map(x=>x.ans.silence);
+  const avgSilence=sils.length?sils.reduce((a,b)=>a+b,0)/sils.length:null;
+  /* Fluency & Coherence */
+  const wpm=totalDur>0?totalWords/(totalDur/60):0;
+  let flu=bandFromPoints(wpm,[[30,3.5],[50,4.5],[70,5],[90,5.5],[110,6],[125,6.5],[140,7.5],[155,8],[175,7.8],[200,7.2]]);
+  const fillerCount=(allText.toLowerCase().match(/\b(um+|uh+|er+|erm+)\b/g)||[]).length
+    +["you know","i mean","sort of","kind of"].reduce((a,p)=>a+(lower.split(p).length-1),0)
+    +words.filter(w=>w==="like").length;
+  const fillerRatio=totalWords?fillerCount/totalWords:0;
+  flu-=Math.min(2,Math.max(0,fillerRatio-0.02)*25);
+  const linkerCount=LINKERS.reduce((a,p)=>a+(lower.split(p).length-1),0);
+  const linkerPer100=totalWords?linkerCount/totalWords*100:0;
+  flu+=Math.min(1,linkerPer100/4);
+  if(avgSilence!=null) flu-=Math.min(1.5,Math.max(0,avgSilence-0.3)*3);
+  if(totalWords<30) flu=Math.min(flu,4.5); else if(totalWords<60) flu=Math.min(flu,5.5);
+  /* Lexical Resource */
+  const uniq=new Set(words).size;
+  const ttr=totalWords?uniq/totalWords:0;
+  let lex=3.5+ttr*6+Math.min(1.2,uniq/80);
+  const acadUsed=ACADEMIC.filter(w=>words.indexOf(w)>=0);
+  lex+=Math.min(1.5,acadUsed.length*0.25);
+  if(totalWords<30) lex=Math.min(lex,4.5); else if(totalWords<60) lex=Math.min(lex,5.5); else if(totalWords<120) lex=Math.min(lex,8);
+  /* Grammatical Range & Accuracy */
+  const sents=splitSents(allText);
+  const avgLen=sents.length?totalWords/sents.length:(totalWords||0);
+  let gra=bandFromPoints(avgLen,[[3,4],[5,5],[8,5.8],[12,6.5],[16,7.2],[20,7.6],[26,7.2],[32,6.6]]);
+  const subCount=SUBORD.reduce((a,p)=>a+(lower.split(" "+p+" ").length-1),0);
+  const subPerSent=sents.length?subCount/sents.length:0;
+  gra+=Math.min(1.5,subPerSent*1.2);
+  let errCount=0;
+  [/\bmore (better|easier|faster|cheaper|important)\b/gi,/\b(he|she|it) don't\b/gi,/\bthe the\b/gi,/\band and\b/gi].forEach(re=>{ errCount+=(allText.match(re)||[]).length; });
+  gra-=Math.min(2,errCount*0.5);
+  if(sents.length<=1&&totalWords>0) gra=Math.min(gra,5.5);
+  if(totalWords<30) gra=Math.min(gra,4.5);
+  /* Pronunciation (proksi: confidence ASR + kestabilan volume) */
+  let pro, proNote="";
+  if(avgConf!=null){ pro=1.5+avgConf*7.3; if(avgStab!=null) pro+=(avgStab-0.5)*1.0; }
+  else { pro=5.2+(avgStab!=null?(avgStab-0.5)*1.5:0)+(avgSilence!=null?(0.55-avgSilence)*1.2:0); pro=Math.max(4,Math.min(7,pro));
+    proNote="Tanpa transkrip otomatis, Pronunciation hanya diestimasi dari kestabilan volume & pola sunyi rekaman — akurasinya terbatas. Gunakan Chrome untuk penilaian berbasis transkrip + confidence."; }
+  const clamp=v=>Math.max(3,Math.min(9,roundHalf(v)));
+  const criteria=[clamp(flu),clamp(lex),clamp(gra),clamp(pro)];
+  const band=roundHalf(criteria.reduce((a,b)=>a+b,0)/4);
+  const details={ totalWords:totalWords, totalDur:Math.round(totalDur), wpm:Math.round(wpm),
+    fillerCount:fillerCount, fillerPct:Math.round(fillerRatio*1000)/10,
+    linkerCount:linkerCount, linkerPer100:Math.round(linkerPer100*10)/10,
+    uniqWords:uniq, ttr:Math.round(ttr*100)/100, acadUsed:acadUsed.slice(0,12),
+    sentences:sents.length, avgSentLen:Math.round(avgLen*10)/10, subCount:subCount, errCount:errCount,
+    avgConf:avgConf==null?null:Math.round(avgConf*100)/100, avgStab:avgStab, avgSilence:avgSilence, proNote:proNote,
+    answeredCount:done.length, slotCount:slots.length };
+  const transcripts=done.map(x=>({ label:x.slot.label, text:x.ans.transcript||"(rekaman audio tanpa transkrip)", dur:x.ans.durationSec||0, words:x.ans.words||0 }));
+  return { criteria:criteria, band:band, details:details, transcripts:transcripts };
+}
+function slotHTML(slot){
+  return `<div class="q sp-slot" id="slot-${slot.id}" data-slot="${slot.id}">
+    <span class="qn">${slot.label}.</span> <span class="qp">${slot.question}</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button type="button" class="btn btn-ghost btn-sm" data-listen="${slot.id}">▶ Dengarkan pertanyaannya</button>
+      <button type="button" class="btn btn-red btn-sm" data-record="${slot.id}">● Rekam jawaban saya</button>
+      <span class="note" data-slotstatus="${slot.id}" style="align-self:center">Belum dijawab — dengarkan pertanyaannya, lalu tekan Rekam dan bicaralah dalam Bahasa Inggris.</span>
+    </div>
+    <div class="transcript hidden" data-transcript="${slot.id}" style="margin-top:10px"></div>
+    <div data-playback="${slot.id}"></div>
+  </div>`;
+}
+function renderSpeaking(){
+  stopSpeakTimers(); stopActiveRecording();
+  S.speakAnswers=S.speakAnswers||{};
+  S.speakSlots=[];
+  S.speak.part1.forEach((q,i)=>S.speakSlots.push({id:"p1-"+i,label:"Part 1 · Q"+(i+1),question:q,speak:q}));
+  S.speakSlots.push({id:"p2",label:"Part 2 · Cue card",question:S.speak.cue.topic,speak:S.speak.cue.topic+" You should say: "+S.speak.cue.points.join(" ")});
+  S.speak.part3.forEach((q,i)=>S.speakSlots.push({id:"p3-"+i,label:"Part 3 · Q"+(i+1),question:q,speak:q}));
+  const slotsOf=prefix=>S.speakSlots.filter(s=>s.id.indexOf(prefix)===0).map(slotHTML).join("");
+  $("testBody").innerHTML=`
+   <div class="qcard"><h3>Speaking interaktif — examiner berbicara, kamu menjawab dengan suara</h3>
+     <p class="ctx">Examiner TYE membacakan setiap pertanyaan dengan suara British (en-GB) — pertanyaan pertama terputar otomatis, dan setiap pertanyaan boleh <b>dengarkan ulang</b> (berbeda dengan Listening yang hanya sekali). Jawab setiap pertanyaan dengan menekan <b>Rekam</b> dan berbicara dalam Bahasa Inggris; transkripmu tampil langsung bila browser mendukung (Chrome direkomendasikan). Di akhir, mesin penilai menghitung <b>estimasi band</b> dari transkrip + metrik suaramu. Section hanya bisa diselesaikan bila <b>semua ${S.speakSlots.length} pertanyaan sudah punya jawaban suara</b>. Cue card sesi ini: <b>${S.speak.cue.short}</b> (acak tiap sesi).</p>
+     <p class="ctx vnote hidden"></p>
+     <button type="button" class="btn btn-ghost btn-sm vfallback hidden">Play examiner voice anyway with the voice available on this device (not British)</button></div>
+   <div class="qcard"><h3>Part 1 — Introduction &amp; Interview (4–5 minutes)</h3>
+     <p class="ctx">Answer each question aloud in 2–4 sentences, as you would with an examiner.</p>
+     ${slotsOf("p1-")}</div>
+   <div class="qcard"><h3>Part 2 — Individual Long Turn (cue card)</h3>
+     <div class="cuecard"><b>${S.speak.cue.topic}</b><p style="margin:6px 0 0">You should say:</p><ul>${S.speak.cue.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+     <textarea class="essay" style="min-height:80px;margin-top:14px" placeholder="Optional: notes to prepare your talk before you record…"></textarea>
+     ${slotsOf("p2")}</div>
+   <div class="qcard"><h3>Part 3 — Discussion (4–5 minutes)</h3>
+     <p class="ctx">Discuss these broader questions aloud, giving reasons and examples — aim for extended answers (4–6 sentences each).</p>
+     ${slotsOf("p3-")}</div>
+   <div class="qcard"><h3>Self-assessment (opsional) — bandingkan dengan nilai mesin</h3>
+     <p class="ctx">Boleh diisi, boleh dilewati: nilai dirimu berdasarkan band descriptors resmi, lalu bandingkan dengan estimasi mesin di halaman hasil. Yang menentukan band Speaking-mu di TYE adalah <b>mesin penilai suara</b>, bukan slider ini.</p>
+     <div class="rubric" id="rubS"></div></div>`;
+  rubricHTML("rubS","S");
+  document.querySelectorAll("[data-listen]").forEach(b=>b.addEventListener("click",()=>{
+    const slot=S.speakSlots.find(s=>s.id===b.dataset.listen); if(slot) speakSlot(slot);
+  }));
+  document.querySelectorAll("[data-record]").forEach(b=>b.addEventListener("click",()=>toggleRecord(b.dataset.record)));
+  ensureVoices(); syncAudioUI();
+  const first=S.speakSlots[0];
+  if(first) setTimeout(()=>{ if(S&&S.speakSlots&&currentSection()==="speaking"&&$("slot-"+first.id)) speakSlot(first); },700);
+  updateProgress();
+}
+
+/* ================= SUBMIT / RESULTS ================= */
+function submitSection(force){
+  if(!S||S.locked)return;
+  if(S.mode==="simple"){ finishSimple(force===true); return; }
+  const secNow=currentSection();
+  /* Wajib isi semua — kecuali timer habis (force dari autoSubmit). */
+  if(force!==true){
+    if(secNow==="listening"||secNow==="reading"){
+      const miss=currentMissing();
+      if(miss.length){ showMissing(miss,"semua soal di section ini wajib dijawab"); return; }
+    }
+    if(secNow==="writing"){
+      const e1=$("w1"), e2=$("w2");
+      const empty=[];
+      [ [e1,"Task 1"],[e2,"Task 2"] ].forEach(([el,label])=>{ const isEmpty=!el||!el.value.trim();
+        if(el) el.classList.toggle("missing",isEmpty); if(isEmpty) empty.push(label); });
+      if(empty.length){
+        const b=$("missingBanner"); b.classList.remove("hidden");
+        b.innerHTML=`<b>Belum bisa submit — ${empty.join(" dan ")} masih kosong.</b> Kedua task Writing wajib terisi sebelum section ini bisa diselesaikan. Tulis jawabanmu dulu, ya.`;
+        (empty[0]==="Task 1"?e1:e2).scrollIntoView({behavior:"smooth",block:"center"});
+        updateProgress(); return;
+      }
+    }
+    if(secNow==="speaking"){
+      /* Aturan baru: setiap pertanyaan wajib punya jawaban suara (transkrip atau rekaman).
+         Self-assessment bersifat opsional dan tidak menghalangi submit. */
+      const missingSlots=(S.speakSlots||[]).filter(s=>{ const a=(S.speakAnswers||{})[s.id]; return !a||(!a.transcript&&!a.hasAudio); });
+      if(missingSlots.length){
+        document.querySelectorAll(".sp-slot.missing").forEach(el=>el.classList.remove("missing"));
+        missingSlots.forEach(s=>{ const w=$("slot-"+s.id); if(w) w.classList.add("missing"); });
+        const b=$("missingBanner"); b.classList.remove("hidden");
+        b.innerHTML=`<b>Belum bisa menyelesaikan Speaking — ${missingSlots.length} pertanyaan belum punya jawaban suara.</b> Rekam jawabanmu untuk: <b>${missingSlots.map(s=>s.label).join(", ")}</b>. Pertanyaan yang belum dijawab sudah ditandai merah. (Self-assessment di bawah bersifat opsional.)`;
+        const first=$("slot-"+missingSlots[0].id);
+        if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+        updateProgress(); return;
+      }
+    }
+  }
+  hideMissingBanner();
+  S.locked=true; stopTimer(); stopSpeech(); stopSpeakTimers();
+  const sec=currentSection(); let band=null;
+  if(sec==="listening"){
+    let off=0; const rev=[];
+    S.lparts.forEach(p=>{ const r=collectAnswers(p.questions,off,{source:p.transcript,label:"transkrip"}); off+=p.questions.length; rev.push({part:p.title,transcript:p.transcript,items:r.review}); });
+    const raw=rev.reduce((a,p)=>a+p.items.filter(i=>i.ok).length,0);
+    band=rawToBand(raw,BAND_L); S.raws.listening=raw; S.reviews.listening=rev;
+  }
+  if(sec==="reading"){
+    let off=0; const rev=[];
+    S.rparts.forEach(p=>{ const ptext=p.passage.map(x=>x[1]).join(" "); const r=collectAnswers(p.questions,off,{source:ptext,paragraphs:p.passage.map(x=>x[1]),label:"teks"}); off+=p.questions.length; rev.push({part:p.title,items:r.review}); });
+    const raw=rev.reduce((a,p)=>a+p.items.filter(i=>i.ok).length,0);
+    band=rawToBand(raw,BAND_R); S.raws.reading=raw; S.reviews.reading=rev;
+  }
+  if(sec==="writing"){
+    const t1=roundHalf(getRubric(1).reduce((a,b)=>a+b,0)/4), t2=roundHalf(getRubric(2).reduce((a,b)=>a+b,0)/4);
+    band=roundHalf((t1+2*t2)/3); S.reviews.writing={t1,t2,w1:countWords($("w1").value),w2:countWords($("w2").value),rub1:getRubric(1),rub2:getRubric(2)};
+  }
+  if(sec==="speaking"){
+    stopActiveRecording();
+    const sc=scoreSpeakingAnswers();
+    const selfTouched=RUBRICS.some(([k])=>{ const r=$("rS"+k); return r&&r.dataset.touched==="1"; });
+    band=sc.band;
+    S.reviews.speaking={ machine:true, scores:sc.criteria, metrics:sc.details, transcripts:sc.transcripts, selfScores:selfTouched?getRubric("S"):null, cue:S.speak.cue.short };
+  }
+  S.bands[sec]=band;
+  if(S.idx<S.queue.length-1){ S.idx++; renderSection(); window.scrollTo({top:0}); return; }
+  finishTest();
+}
+$("submitSection").addEventListener("click",submitSection);
+$("quitTest").addEventListener("click",()=>{ stopTimer(); stopSpeech(); stopSpeakTimers(); stopActiveRecording(); hideMissingBanner(); S=null; show("home"); renderHome(); });
+/* Menjawab soal otomatis membersihkan tanda merah + memperbarui hitungan progres. */
+$("testBody").addEventListener("change",e=>{
+  const t=e.target; if(!t||!t.closest) return;
+  const w=t.closest(".q"); if(w) w.classList.remove("missing");
+  if(t.id==="w1"||t.id==="w2") t.classList.remove("missing");
+  updateProgress();
+});
+$("testBody").addEventListener("input",e=>{
+  const t=e.target; if(!t||!t.closest) return;
+  if(t.type==="text"){ const w=t.closest(".q"); if(w) w.classList.remove("missing"); }
+  if(t.id==="w1"||t.id==="w2"){ t.classList.remove("missing"); updateProgress(); }
+});
+
+function finishTest(){
+  const b=S.bands; const allFour=["listening","reading","writing","speaking"].every(k=>b[k]!=null);
+  const overall=allFour?roundHalf((b.listening+b.reading+b.writing+b.speaking)/4):null;
+  const entry={ date:new Date().toISOString(), mode:S.mode, bands:{...b}, raws:{...S.raws}, overall, variant:S.variant,
+    ...(S.reviews.speaking&&S.reviews.speaking.machine?{ speakDetail:{ band:b.speaking, scores:S.reviews.speaking.scores, details:S.reviews.speaking.metrics, transcripts:S.reviews.speaking.transcripts, selfScores:S.reviews.speaking.selfScores } }:{}) };
+  history.push(entry); saveHistory();
+  renderResults(entry,S.reviews); S=null; show("results");
+}
+function revItemHTML(i){
+  return `<div class="review rev-item" data-ok="${i.ok?1:0}"><span class="st ${i.ok?"ok":"no"}">${i.ok?"✓ BENAR":"✗ SALAH"}</span> <b>Soal ${i.num}</b>`+
+   (i.qtext?`<div class="rev-q">${escapeHtml(i.qtext)}</div>`:"")+
+   `<div class="ans">Jawaban kamu: <span class="${i.ok?"u-ok":"u-bad"}">${escapeHtml(String(i.user))}</span> · Jawaban benar: <b>${escapeHtml(String(i.correct))}</b></div>`+
+   `<div class="edu"><span class="edu-t${i.ok?"":" bad"}">${i.ok?"✓ Benar — pembahasan":"✗ Salah — pembahasan"}</span>${escapeHtml(i.explain||"")}`+
+   (i.evidence?`<span class="ev"><b>Bukti dari ${i.srcLabel==="transkrip"?"transkrip":"teks"}:</b> “${escapeHtml(i.evidence)}”</span>`:"")+`</div></div>`;
+}
+function setReviewFilter(mode,btn){
+  document.querySelectorAll(".rev-tools button").forEach(b=>b.classList.toggle("on",b===btn));
+  let visibleWrong=0;
+  document.querySelectorAll(".rev-item").forEach(el=>{
+    const show=mode==="all"||el.dataset.ok==="0";
+    el.classList.toggle("hidden",!show);
+    if(show&&el.dataset.ok==="0") visibleWrong++;
+  });
+  const empty=$("revEmpty");
+  if(empty) empty.classList.toggle("hidden",!(mode==="wrong"&&visibleWrong===0));
+  document.querySelectorAll(".rev-part").forEach(card=>{
+    const anyVisible=[...card.querySelectorAll(".rev-item")].some(el=>!el.classList.contains("hidden"));
+    card.classList.toggle("hidden",!anyVisible);
+  });
+}
+function reviewHTML(reviews){
+  const secs=[];
+  ["listening","reading"].forEach(sec=>{ if(reviews[sec]) secs.push([sec,reviews[sec]]); });
+  if(reviews.grammar) secs.push(["grammar",reviews.grammar]);
+  if(!secs.length) return "";
+  let totalWrong=0,totalItems=0;
+  secs.forEach(([sec,parts])=>parts.forEach(p=>p.items.forEach(i=>{ totalItems++; if(!i.ok) totalWrong++; })));
+  let h=`<section class="block"><h2>Review &amp; pembahasan — belajar dari kesalahanmu</h2>
+   <p class="sub">Setiap soal dilengkapi jawaban benar, alasan kenapa jawaban itu yang tepat, dan kalimat bukti dari teks/transkrip. Skor akhir: <b>${totalItems-totalWrong} benar dari ${totalItems} soal</b>${totalWrong?` · <b>${totalWrong} soal salah</b> — gunakan filter di bawah untuk fokus ke yang salah saja.`:" — sempurna, tidak ada yang salah!"}</p>
+   <div class="rev-tools"><span class="note" style="font-weight:700">Tampilkan:</span>
+     <button type="button" class="on" onclick="setReviewFilter('all',this)">Semua soal (${totalItems})</button>
+     <button type="button" onclick="setReviewFilter('wrong',this)">Hanya yang salah (${totalWrong})</button>
+   </div>
+   <p class="note hidden" id="revEmpty" style="margin-top:10px">Tidak ada jawaban salah pada tampilan ini — semua benar. Kerja bagus!</p></section>`;
+  secs.forEach(([sec,parts])=>{
+    const label=sec==="grammar"?"Grammar &amp; Vocabulary":sec[0].toUpperCase()+sec.slice(1);
+    const wrongNums=[]; let tot=0,okCount=0;
+    parts.forEach(p=>p.items.forEach(i=>{ tot++; if(i.ok)okCount++; else wrongNums.push(i.num); }));
+    h+=`<section class="block"><h2>${label} — pembahasan per soal</h2>
+     <p class="sub">${okCount} benar dari ${tot} soal.${wrongNums.length?` Fokus belajar — soal yang salah: <b>${wrongNums.join(", ")}</b>. Baca pembahasannya, lalu coba lagi set soal yang lain supaya tidak menghafal jawaban.`:` Semua soal di bagian ini benar.`}</p>`;
+    parts.forEach(p=>{ h+=`<div class="qcard rev-part"><h3>${p.part}</h3>`+
+      p.items.map(revItemHTML).join("")+
+      (p.transcript?`<h3 style="margin-top:16px">Transcript (revealed after the test)</h3><div class="transcript">${escapeHtml(p.transcript)}</div>`:"")+`</div>`; });
+    h+="</section>"; });
+  return h;
+}
+const CRIT_TIPS=[
+ "Jawab semua bagian pertanyaan dengan posisi/ringkasan (overview) yang jelas, dan kembangkan tiap ide dengan alasan + contoh.",
+ "Susun paragraf yang rapi (satu ide utama per paragraf) dan pakai kata penghubung yang bervariasi: however, furthermore, as a result, in contrast.",
+ "Perbanyak kosakata akademik dan kolokasi yang tepat (make a decision, have an effect on) dan jaga ejaan — variasi kata menaikkan Lexical Resource.",
+ "Campurkan kalimat sederhana, majemuk, dan kompleks (if, although, which…) dan cek tanda baca — variasi struktur menaikkan Grammatical Range."];
+const SP_TIPS=[
+ "Fluency & Coherence: targetkan 120–150 kata/menit, kurangi kata pengisi (um, uh, like, you know), dan sambungkan ide dengan kata penghubung (however, because, for example, as a result).",
+ "Lexical Resource: pakai kosakata yang lebih beragam dan kurang umum — jangan ulangi kata yang sama; coba kata akademik seperti significant, benefit, challenge, environment, experience.",
+ "Grammatical Range & Accuracy: campurkan kalimat kompleks memakai although, because, which, if, when — kalimat yang lebih panjang dan bervariasi menaikkan nilai, asal tetap akurat.",
+ "Pronunciation: bicaralah dengan volume stabil dan tempo wajar, jangan terlalu pelan/cepat — pengenalan suara yang yakin (confidence tinggi) menandakan ucapanmu jelas."];
+function speakingResultHTML(sp){
+  if(!sp||!sp.machine) return "";
+  const d=sp.metrics; const names=["Fluency & Coherence","Lexical Resource","Grammatical Range & Accuracy","Pronunciation"];
+  const weakest=sp.scores.indexOf(Math.min(...sp.scores));
+  const self=sp.selfScores?`<br>Perbandingan self-assessment (opsional) kamu: ${sp.selfScores.map(s=>fmtB(s)).join(" · ")} — rata-rata ${fmtB(roundHalf(sp.selfScores.reduce((a,b)=>a+b,0)/4))}. Selisih dengan nilai mesin itu wajar; jadikan rincian metrik di atas sebagai bahan belajar utamanya.`:"";
+  return `<div class="edu" style="margin-top:12px"><span class="edu-t">Hasil Speaking — estimasi mesin dari rekaman suara (bukan penilaian examiner manusia)</span>
+   ${names.map((n,i)=>`<b>${n}: Band ${fmtB(sp.scores[i])}</b>`).join(" · ")}<br>
+   <b>Rincian metrik:</b> ${d.answeredCount} dari ${d.slotCount} pertanyaan terjawab · total ${d.totalWords} kata dalam ${d.totalDur} detik · kecepatan ${d.wpm} kata/menit · kata pengisi ${d.fillerCount}× (${d.fillerPct}%) · kata penghubung ${d.linkerCount}× (${d.linkerPer100}/100 kata) · kosakata unik ${d.uniqWords} kata (keragaman ${d.ttr}) · kata akademik/kurang umum: ${d.acadUsed.length?d.acadUsed.join(", "):"—"} · ${d.sentences} kalimat (rata-rata ${d.avgSentLen} kata) · klausa subordinat ${d.subCount}× · pola kesalahan dasar ${d.errCount}× · confidence suara ${d.avgConf==null?"—":Math.round(d.avgConf*100)+"%"} · jeda/sunyi ${d.avgSilence==null?"—":Math.round(d.avgSilence*100)+"%"} · kestabilan volume ${d.avgStab==null?"—":Math.round(d.avgStab*100)+"%"}<br>
+   Kriteria terlemahmu: <b>${names[weakest]} (Band ${fmtB(sp.scores[weakest])})</b>. ${SP_TIPS[weakest]}${d.proNote?`<br>${d.proNote}`:""}${self}
+   <span class="ev"><b>Transkrip jawabanmu:</b>${sp.transcripts.map(t=>`<br><b>${escapeHtml(t.label)}</b> (${t.words} kata · ${t.dur} dtk): ${escapeHtml(t.text)}`).join("")}</span></div>`;
+}
+function critFeedback(scores){
+  if(!scores||!scores.length) return "";
+  const min=Math.min(...scores); const idx=scores.indexOf(min);
+  return `Kriteria terlemahmu: <b>${RUBRICS[idx][1]} (Band ${fmtB(scores[idx])})</b>. ${CRIT_TIPS[idx]}`;
+}
+function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function renderResults(entry,reviews){
+  const b=entry.bands;
+  $("view-results").innerHTML=`
+   <div class="band-hero"><div class="band-circle"><b>${entry.overall==null?"—":fmtB(entry.overall)}</b><span>OVERALL BAND</span></div>
+    <div><h2 style="margin:0 0 4px;font-size:26px">${entry.overall==null?"TYE — Section result":entry.simple?"TYE — Your Simple Test estimate":"TYE — Your result (IELTS band)"}</h2>
+    <p style="margin:0;color:var(--ink2)">${entry.overall==null?"Complete all four sections in a Full Test to receive an Overall Band.":entry.simple?`<b>${descriptor(entry.overall)}</b> — a rough estimate mapped from your percentage of correct answers on this short test. It is <b>not</b> an official IELTS score.`:`<b>${descriptor(entry.overall)}</b> — Overall Band ${fmtB(entry.overall)} is the average of your four section bands, rounded using official IELTS rounding rules.`}<br><span class="note">${new Date(entry.date).toLocaleString()} · ${entry.mode==="full"?"Full Test":entry.mode==="simple"?"Simple Test":"Section practice"}${entry.variant?" · Variant: "+entry.variant:""}</span></p></div></div>
+   <div class="band-grid">
+     ${["listening","reading","writing","speaking"].map(k=>`<div class="band-cell"><span>${k[0].toUpperCase()+k.slice(1)}${entry.raws[k]!=null?` · ${entry.raws[k]}/${entry.simple?5:40}`:""}</span><b>${fmtB(b[k])}</b><span>${b[k]!=null?descriptor(b[k]):"Not taken"}</span></div>`).join("")}
+   </div>
+   ${entry.simple?`<div style="background:var(--amber-bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:16px"><b>Hasil Simple Test:</b> Listening ${entry.raws.listening}/5 · Reading ${entry.raws.reading}/5 · Grammar &amp; Vocabulary ${entry.raws.grammar}/10 — total <b>${entry.raws.listening+entry.raws.reading+entry.raws.grammar}/20 jawaban benar</b>. Overall Band di atas adalah <b>estimasi kasar dari tes singkat — bukan skor IELTS resmi</b>. Untuk band berdasarkan format lengkap dan tabel konversi resmi, ikuti Full Test.</div>`:""}
+   ${entry.bands.writing!=null&&reviews.writing?`<p class="note" style="margin-top:14px">Estimasi Writing: Task 1 Band ${fmtB(reviews.writing.t1)} (${reviews.writing.w1} kata) · Task 2 Band ${fmtB(reviews.writing.t2)} (${reviews.writing.w2} kata) · digabung dengan Task 2 berbobot dua kali, seperti di IELTS. Speaking adalah estimasi dari mesin penilai suara.</p>
+   <div class="edu" style="margin-top:12px"><span class="edu-t">Catatan belajar — Writing</span>
+     Task 1: ${reviews.writing.w1} kata (minimum 150${reviews.writing.w1<150?" — masih di bawah minimum, jawaban di bawah batas kata dinilai belum menuntaskan tugas":" ✓"}) · Task 2: ${reviews.writing.w2} kata (minimum 250${reviews.writing.w2<250?" — masih di bawah minimum, perpanjang dengan pengembangan ide dan contoh":" ✓"}).<br>
+     ${reviews.writing.rub1?`Task 1 — ${critFeedback(reviews.writing.rub1)}<br>`:""}${reviews.writing.rub2?`Task 2 — ${critFeedback(reviews.writing.rub2)}`:""}
+   </div>`:""}
+   ${entry.bands.speaking!=null&&reviews.speaking?speakingResultHTML(reviews.speaking):""}
+   <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-red" onclick="show('home');renderHome()">Back to home</button><button class="btn btn-ghost" onclick="show('history');renderHistory()">View my results &amp; trend</button></div>
+   ${reviewHTML(reviews)}`;
+}
+
+/* ================= HISTORY ================= */
+function renderHistory(){
+  const full=history.filter(h=>h.overall!=null);
+  let trend=`<p class="note">No completed Full Tests yet — finish a Full Test to start your band trend.</p>`;
+  if(full.length){
+    const W=680,H=180,pad=34; const xs=full.map((_,i)=>full.length===1?W/2:pad+i*(W-2*pad)/(full.length-1));
+    const ys=full.map(h=>H-pad-((h.overall-3)/6)*(H-2*pad));
+    trend=`<div class="qcard"><h3>Overall Band trend</h3><svg viewBox="0 0 ${W} ${H}" style="width:100%">
+      ${[4,5,6,7,8,9].map(v=>{const y=H-pad-((v-3)/6)*(H-2*pad);return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="var(--line)"/><text x="6" y="${y+4}" font-size="11" fill="var(--ink2)">${v}.0</text>`;}).join("")}
+      <polyline points="${xs.map((x,i)=>x+","+ys[i]).join(" ")}" fill="none" stroke="#d9232e" stroke-width="3"/>
+      ${xs.map((x,i)=>`<circle cx="${x}" cy="${ys[i]}" r="5" fill="${full[i].mode==="simple"?"#b97a0c":"#d9232e"}"/><text x="${x}" y="${ys[i]-12}" font-size="12" font-weight="bold" text-anchor="middle" fill="var(--ink)">${fmtB(full[i].overall)}</text>`).join("")}
+      </svg>${full.some(h=>h.mode==="simple")?`<p class="note" style="margin-top:8px">Red points: Full Test Overall Bands. Amber points: Simple Test rough estimates (not official scores).</p>`:""}</div>`;
+  }
+  $("trendBox").innerHTML=trend;
+  $("histList").innerHTML=history.length?[...history].reverse().map(h=>`<div class="hist-item"><div class="ob">${h.overall==null?"—":fmtB(h.overall)}</div>
+    <div style="flex:1;min-width:200px"><b>${h.mode==="full"?"Full Test":h.mode==="simple"?"Simple Test":"Section practice"}</b> · ${new Date(h.date).toLocaleString()}${h.mode==="simple"?" · <span style='color:var(--amber);font-weight:700'>rough estimate — not an official IELTS score</span>":""}${h.variant?`<br><span class="chip" style="margin-top:4px">${h.variant}</span>`:""}<br>
+    <span class="note">Listening ${fmtB(h.bands.listening)} · Reading ${fmtB(h.bands.reading)} · Writing ${fmtB(h.bands.writing)} (est.) · Speaking ${fmtB(h.bands.speaking)}${h.speakDetail?" (mesin)":" (sim.)"}${h.overall!=null?" · "+descriptor(h.overall):""}</span>${h.speakDetail?`<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;font-size:13.5px">Detail Speaking — estimasi mesin: Band ${fmtB(h.speakDetail.band)} (metrik &amp; transkrip)</summary><div class="note" style="margin-top:6px">Kriteria: ${h.speakDetail.scores.map((s,i)=>`${["Fluency","Lexical","Grammar","Pronunciation"][i]} ${fmtB(s)}`).join(" · ")} · ${h.speakDetail.details.totalWords} kata · ${h.speakDetail.details.wpm} kata/menit · kata pengisi ${h.speakDetail.details.fillerCount}× · kosakata unik ${h.speakDetail.details.uniqWords}<br>${h.speakDetail.transcripts.map(t=>`<b>${escapeHtml(t.label)}:</b> ${escapeHtml(t.text)}`).join("<br>")}</div></details>`:""}</div></div>`).join("")
+    :`<p class="note">No attempts saved yet.</p>`;
+}
+$("clearHist").addEventListener("click",()=>{ const b=$("clearHist");
+  if(b.dataset.armed){ history=[]; saveHistory(); b.textContent="Clear history"; delete b.dataset.armed; renderHistory(); renderHome(); }
+  else { b.dataset.armed="1"; b.textContent="Click again to confirm delete"; setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent="Clear history"; } },4000); } });
+$("dlHist").addEventListener("click",()=>{
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(history,null,2)],{type:"application/json"}));
+  a.download="tye-results-history.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+/* ================= GRAMMAR & VOCAB ================= */
+$("startGv").addEventListener("click",()=>{
+  const gvSet=shuffleArr(GV).slice(0,20);
+  S={mode:"gv",queue:["gv"],idx:0,bands:{},raws:{},reviews:{},played:{},totalSecs:0,gvSet:gvSet}; show("test");
+  $("testTitle").textContent="Grammar & Vocabulary — extra practice (not an IELTS section)";
+  $("testSub").textContent="20 questions picked at random from a bank of "+GV.length+" · untimed · instant feedback"; $("timerEl").textContent="—"; $("tprogFill").style.width="100%";
+  $("submitHint").textContent="This drill does not affect any band score. Semua soal wajib dijawab sebelum jawaban bisa dicek.";
+  const pn=$("progressNote"); if(pn) pn.textContent=""; hideMissingBanner();
+  $("testBody").innerHTML=`<div class="qcard">${gvSet.map((q,i)=>`<div class="q gv-item" id="gqw${i}"><span class="qn">${i+1}.</span><span class="qp">${q.q}</span><div class="opts">${q.o.map((o,j)=>`<label><input type="radio" name="gv${i}" value="${j}"><span><b>${optLetter(j)}.</b> ${o}</span></label>`).join("")}</div><div class="ans hidden" id="gve${i}" style="font-size:14.5px;color:var(--ink2)"></div></div>`).join("")}
+   <button class="btn btn-navy" id="gvCheck" style="margin-top:14px">Check answers</button> <b id="gvScore"></b>
+   <div class="rev-tools hidden" id="gvTools"><span class="note" style="font-weight:700">Tampilkan:</span><button type="button" class="on" id="gvAll">Semua soal</button><button type="button" id="gvWrong">Hanya yang salah</button><span class="note" id="gvFocus"></span></div></div>`;
+  $("submitSection").classList.add("hidden");
+  const gvFilter=mode=>{
+    $("gvAll").classList.toggle("on",mode==="all"); $("gvWrong").classList.toggle("on",mode==="wrong");
+    document.querySelectorAll(".gv-item").forEach(el=>{ el.classList.toggle("hidden",mode==="wrong"&&el.dataset.ok==="1"); });
+  };
+  $("gvAll").addEventListener("click",()=>gvFilter("all"));
+  $("gvWrong").addEventListener("click",()=>gvFilter("wrong"));
+  $("gvCheck").addEventListener("click",()=>{
+    /* Wajib isi semua dulu — kuis tidak bisa dicek selama ada soal kosong. */
+    const miss=[];
+    gvSet.forEach((q,i)=>{ if(!document.querySelector(`input[name="gv${i}"]:checked`)) miss.push(i); });
+    document.querySelectorAll(".gv-item.missing").forEach(el=>el.classList.remove("missing"));
+    if(miss.length){
+      miss.forEach(i=>{ const w=$("gqw"+i); if(w) w.classList.add("missing"); });
+      const b=$("missingBanner"); b.classList.remove("hidden");
+      b.innerHTML=`<b>Belum bisa cek jawaban — masih ada ${miss.length} soal yang belum dijawab.</b> Soal yang kosong sudah ditandai merah. Lengkapi dulu soal nomor: <b>${miss.map(i=>i+1).join(", ")}</b>.`;
+      const first=$("gqw"+miss[0]); if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    hideMissingBanner();
+    let sc=0; const wrongNums=[];
+    gvSet.forEach((q,i)=>{ const el=document.querySelector(`input[name="gv${i}"]:checked`); const v=el?+el.value:-1; const ok=v===q.a; if(ok)sc++; else wrongNums.push(i+1);
+      const item=$("gqw"+i); if(item) item.dataset.ok=ok?"1":"0";
+      const box=$("gve"+i); box.classList.remove("hidden");
+      const labs=item?item.querySelectorAll(".opts label"):[];
+      labs.forEach((lb,j)=>{ lb.classList.remove("picked-ok","picked-bad"); if(j===q.a) lb.classList.add("picked-ok"); else if(j===v) lb.classList.add("picked-bad"); });
+      box.innerHTML=`<div class="edu"><span class="edu-t${ok?"":" bad"}">${ok?"✓ Benar — pembahasan":"✗ Salah — pembahasan"}</span>Jawaban benar: <b>${optLetter(q.a)}. ${escapeHtml(q.o[q.a])}</b> — ${escapeHtml(q.e)}</div>`; });
+    $("gvScore").textContent=`Score: ${sc} / ${gvSet.length}`;
+    $("gvTools").classList.remove("hidden");
+    $("gvFocus").textContent=wrongNums.length?`Fokus belajar — soal yang salah: ${wrongNums.join(", ")}. Baca pembahasannya di bawah tiap soal.`:"Semua benar — kerja bagus!";
+    window.scrollTo({top:0}); });
+});
+$("quitTest").addEventListener("click",()=>{ $("submitSection").classList.remove("hidden"); });
+
+/* ================= SIMPLE TEST ================= */
+function startSimple(){
+  stopTimer(); stopSpeech(); $("submitSection").classList.remove("hidden"); $("submitSection").textContent="Finish Simple Test";
+  const sl=pickOne(SIMPLE_LS), sr=pickOne(SIMPLE_RS);
+  S={ mode:"simple", queue:["simple"], idx:0, bands:{}, raws:{}, reviews:{}, played:{}, locked:false, totalSecs:900,
+      simpleL:Object.assign({},sl,{questions:prepQs(sl.questions)}),
+      simpleR:Object.assign({},sr,{questions:prepQs(sr.questions)}),
+      simpleGV:prepQs(shuffleArr(GV).slice(0,10).map(g=>({t:"mcq",q:g.q,o:g.o,a:g.a,e:g.e}))),
+      variant:"Listening mini: "+sl.short+" · Reading mini: "+sr.short+" · Grammar & Vocabulary: 10 random from bank of "+GV.length };
+  show("test");
+  $("testTitle").textContent="Simple Test — quick check";
+  $("testSub").textContent="20 questions · about 10–15 minutes · listening plays once · rough estimate only · questions chosen at random";
+  $("submitHint").textContent="Semua 20 soal wajib dijawab sebelum Finish. Your per-part scores and a rough band estimate appear as soon as you finish.";
+  $("progressNote").textContent="Terjawab 0 dari 20 soal · 20 lagi belum dijawab";
+  let n=0;
+  const lq=S.simpleL.questions.map(q=>qHTML(q,++n)).join("");
+  const rq=S.simpleR.questions.map(q=>qHTML(q,++n)).join("");
+  const gq=S.simpleGV.map(q=>qHTML(q,++n)).join("");
+  $("testBody").innerHTML=`
+   <div class="qcard"><h3>${S.simpleL.title}</h3><p class="ctx">${S.simpleL.ctx}</p>
+     <div class="audio-box"><button class="btn btn-red btn-sm" id="simplePlay" ${voiceState.ready?"":"disabled"}>${voiceState.ready?"▶ Play audio (once only)":"Loading voices…"}</button>
+     <p id="playStatusS">The short recording plays <b>once</b>, like real IELTS Listening, in a British English (en-GB) voice with two British speakers. The transcript is revealed with your results.</p>
+     <p class="ctx vnote hidden" style="flex-basis:100%"></p>
+     <button type="button" class="btn btn-ghost btn-sm vfallback hidden" style="flex-basis:100%">Play anyway with the voice available on this device (not British)</button></div>
+     ${lq}</div>
+   <div class="qcard"><h3>${S.simpleR.title}</h3><div class="passage">${S.simpleR.paras.map(p=>`<p>${p}</p>`).join("")}</div>${rq}</div>
+   <div class="qcard"><h3>Grammar &amp; Vocabulary</h3><p class="ctx">Questions 11–20 — ten questions picked at random from the drill bank. Choose the best answer for each.</p>${gq}</div>
+   <div class="qcard"><h3>Speaking — optional warm-up (not scored)</h3>
+     <p class="ctx">If you like, answer these Speaking Part 1 questions aloud in 2–4 sentences each. Speaking is <b>not</b> marked in the Simple Test and does not affect your estimate.</p>
+     ${shuffleArr(SPEAKING.part1).slice(0,3).map((q,i)=>`<div class="q"><span class="qn">${i+1}.</span><span class="qp">${q}</span></div>`).join("")}</div>`;
+  $("simplePlay").addEventListener("click",()=>{
+    if(S.played.s)return;
+    if(!voiceState.hasGB&&!voiceState.fallbackAllowed){ syncAudioUI(); return; }
+    S.played.s=true; const b=$("simplePlay"); b.disabled=true; b.textContent="▶ Playing… (already used)";
+    $("playStatusS").textContent="Playing now — listen carefully, it will not repeat.";
+    playTTS(S.simpleL.transcript,"S");
+  });
+  ensureVoices(); syncAudioUI();
+  startTimer(900);
+}
+function finishSimple(force){
+  if(!S||S.locked)return;
+  if(force!==true){
+    const miss=currentMissing();
+    if(miss.length){ showMissing(miss,"semua 20 soal Simple Test wajib dijawab"); return; }
+  }
+  hideMissingBanner();
+  S.locked=true; stopTimer(); stopSpeech();
+  const rl=collectAnswers(S.simpleL.questions,0,{source:S.simpleL.transcript,label:"transkrip"});
+  const rr=collectAnswers(S.simpleR.questions,5,{source:S.simpleR.paras.join(" "),label:"teks"});
+  const rg=collectAnswers(S.simpleGV,10,{label:"teks"});
+  const total=rl.raw+rr.raw+rg.raw;
+  const reviews={ listening:[{part:S.simpleL.title,transcript:S.simpleL.transcript,items:rl.review}],
+                  reading:[{part:S.simpleR.title,items:rr.review}],
+                  grammar:[{part:"Grammar & Vocabulary (Simple Test)",items:rg.review}] };
+  const entry={ date:new Date().toISOString(), mode:"simple", simple:true,
+    bands:{ listening:pctToBand(rl.raw/5), reading:pctToBand(rr.raw/5), writing:null, speaking:null },
+    raws:{ listening:rl.raw, reading:rr.raw, grammar:rg.raw }, overall:pctToBand(total/20), variant:S.variant };
+  history.push(entry); saveHistory();
+  renderResults(entry,reviews); S=null; show("results");
+}
+$("startSimple").addEventListener("click",startSimple);
+
+/* ================= GUIDE TABLES ================= */
+function tblHTML(table){
+  const rows=[]; for(let i=0;i<table.length;i++){ const [min,b]=table[i]; const max=i===0?40:table[i-1][0]-1;
+    if(min>max)continue; rows.push(`<tr><td>${min===max?min:min+"–"+max}</td><td><b>${fmtB(b)}</b></td></tr>`); }
+  return `<table class="data"><tr><th>Raw score /40</th><th>Band</th></tr>${rows.join("")}</table>`;
+}
+$("tblL").innerHTML=tblHTML(BAND_L); $("tblR").innerHTML=tblHTML(BAND_R);
+$("tblD").innerHTML=`<table class="data"><tr><th>Band</th><th>Descriptor</th></tr>${[9,8,7,6,5,4,3,2,1].map(b=>`<tr><td><b>${b}.0</b></td><td>${descriptor(b)}</td></tr>`).join("")}</table>`;
+
+$("startFull").addEventListener("click",()=>{ $("submitSection").classList.remove("hidden"); startTest("full"); });
+ensureVoices();
+renderHome();
+</script>
+</body>
+</html>
